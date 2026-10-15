@@ -30,13 +30,21 @@ var roleHauler = {
             // ПОШУК НОВОЇ ЦІЛІ (виконується ТІЛЬКИ якщо немає кешованої)
             if (!target) {
                 if (mineralType) {
-                    // А. Мінерали -> Фабрика або Storage
-                    var factory = creep.room.find(FIND_MY_STRUCTURES, {
-                        filter: (s) => s.structureType == STRUCTURE_FACTORY && s.store.getFreeCapacity(mineralType) > 5000
-                    })[0];
+                let terminal = creep.room.terminal;
+                let storage = creep.room.storage;
 
-                    target = factory || creep.room.storage;
-                } else {
+                // 1. Перевіряємо Термінал (якщо він є і в нього є вільне місце для цього ресурсу)
+                let terminalHasSpace = terminal && terminal.store.getFreeCapacity() > 0;
+
+                // 2. Шукаємо Фабрику (якщо термінал заповнений або відсутній)
+                var factory = creep.room.find(FIND_MY_STRUCTURES, {
+                    filter: (s) => s.structureType == STRUCTURE_FACTORY && s.store.getFreeCapacity(mineralType) > 5000
+                })[0];
+
+                // Пріоритет: Термінал -> Фабрика -> Storage
+                target = (terminalHasSpace ? terminal : null) || factory || storage;
+            }
+                else {
                     // Б. Енергія -> Спавни / Екстеншени (FIND_MY_STRUCTURES значно швидший!)
                     target = creep.pos.findClosestByRange(FIND_MY_STRUCTURES, {
                         filter: (s) => (s.structureType == STRUCTURE_SPAWN || s.structureType == STRUCTURE_EXTENSION) &&

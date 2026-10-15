@@ -14,7 +14,7 @@ var roleMiner = require('role.miner');
 var roleHauler = require('role.hauler');
 var roleRemoteBuilder = require('role.remoteBuilder');
 var roleReserver = require('role.reserver');
-var roleSpawnHauler = require('role.spawnhauler');
+var roleSherpa = require('role.sherpa');
 var roleRemoteMiner = require('role.remoteMiner');
 var roleRemoteMinerHauler = require('role.remoteMinerHauler');
 var roleRemoteHauler = require('role.remoteHauler');
@@ -39,7 +39,7 @@ profiler.registerObject(roleMiner, 'roleMiner');
 profiler.registerObject(roleHauler, 'roleHauler');
 profiler.registerObject(roleRemoteBuilder, 'roleRemoteBuilder');
 profiler.registerObject(roleReserver, 'roleReserver');
-profiler.registerObject(roleSpawnHauler, 'roleSpawnHauler');
+profiler.registerObject(roleSherpa, 'roleSherpa');
 profiler.registerObject(roleRemoteMiner, 'roleRemoteMiner');
 profiler.registerObject(roleRemoteMinerHauler, 'roleRemoteMinerHauler');
 profiler.registerObject(roleRemoteHauler, 'roleRemoteHauler');
@@ -79,7 +79,7 @@ module.exports.loop = function () {
             haulerS1, haulerS2, haulerS3, haulerS4, haulerS5, haulerS6,
             remoteBuilderS1, remoteBuilderS2,
             reservers1_1, reservers2_1, reservers2_2, reservers3_1, reservers4_1, reservers5_1,
-            SpawnHaulerS1, SpawnHaulerS2, SpawnHaulerS3, SpawnHaulerS4, SpawnHaulerS5, SpawnHaulerS6,
+            Sherpa3, 
             remoteMiners1_1, remoteMiners1_2, remoteMiners2_1, remoteMiners2_2, remoteMiners2_3, remoteMiners2_4,
             remoteMiners3_1, remoteMiners3_2, remoteMiners4_3, remoteMiners4_4, remoteMiners4_1, remoteMiners4_2, remoteMiners5_1,
             remoteMinerHauler2_1, remoteMinerHauler3_1, remoteMinerHauler4_1, remoteMinerHauler4_2,
@@ -92,7 +92,7 @@ module.exports.loop = function () {
             // === ЛОГІКА ВЕЖ ===
 
         // 1. Перевіряємо ремонт лише кожні 5 тіків (економить ~80% CPU)
-        const shouldRepair = (Game.time % 3 === 0);
+        const shouldRepair = (Game.time % 1 === 0);
 
         // 2. Групуємо вежі за кімнатами
         let towersByRoom = {};
@@ -135,9 +135,9 @@ module.exports.loop = function () {
                 // Якщо доріг немає — шукаємо стіни/рампарти
                 if (!urgentRepair) {
                 defensiveRepair = room.find(FIND_STRUCTURES, {
-                    filter: (s) => s.structureType === STRUCTURE_RAMPART && s.hits < 350000
+                    filter: (s) => s.structureType === STRUCTURE_RAMPART && s.hits < 550000
                 })[0] || room.find(FIND_STRUCTURES, {
-                    filter: (s) => s.structureType === STRUCTURE_WALL && s.hits < 350000
+                    filter: (s) => s.structureType === STRUCTURE_WALL && s.hits < 550000
                 })[0];
             }
             }
@@ -189,7 +189,7 @@ module.exports.loop = function () {
             if (creep.memory.role == 'hauler') roleHauler.run(creep);
             if (creep.memory.role == 'remoteBuilder') roleRemoteBuilder.run(creep);
             if (creep.memory.role == 'reserver') roleReserver.run(creep);
-            if (creep.memory.role == 'spawnhauler') roleSpawnHauler.run(creep);
+            if (creep.memory.role == 'sherpa') roleSherpa.run(creep);
             if (creep.memory.role == 'remoteMiner') roleRemoteMiner.run(creep);
             if (creep.memory.role == 'remoteHauler') roleRemoteHauler.run(creep);
             if (creep.memory.role == 'linkerStorage') roleLinkerStorage.run(creep);
@@ -201,5 +201,5 @@ module.exports.loop = function () {
 
         console.log(`🪣 Bucket: ${Game.cpu.bucket} / 10000 | CPU Used: ${Game.cpu.getUsed().toFixed(2)}`);
     });
-    // Game.cpu.generatePixel()
+    Game.cpu.generatePixel()
 };

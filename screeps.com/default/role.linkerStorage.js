@@ -76,10 +76,30 @@ var roleLinkerStorage = {
                                 creep.moveTo(terminal, {visualizePathStyle: {stroke: '#ff00ff'}});
                             }
                         } 
-                        // 3. Усі надлишки скидаємо в Storage
+                        // 3. Скидаємо в Термінал або Сховище з перевіркою заповненості
                         else {
-                            if (creep.transfer(storage, resourceType) == ERR_NOT_IN_RANGE) {
-                                creep.moveTo(storage, {visualizePathStyle: {stroke: '#ffffff'}});
+                            let terminalMax = limits.get(STRUCTURE_TERMINAL, resourceType).max || 0;
+                            let currentInTerm = terminal ? (terminal.store[resourceType] || 0) : 0;
+
+                            // Пробуємо в термінал, якщо там є місце і ліміт дозволяє
+                            if (terminal && currentInTerm < terminalMax && terminal.store.getFreeCapacity() > 0) {
+                                let res = creep.transfer(terminal, resourceType);
+                                if (res == ERR_NOT_IN_RANGE) {
+                                    creep.moveTo(terminal, {visualizePathStyle: {stroke: '#ff0000'}});
+                                } else if (res == ERR_FULL || res == ERR_INVALID_TARGET) {
+                                    // Якщо термінал заповнився по дорозі - нічого не робимо, щоб не зациклюватись
+                                    return;
+                                }
+                            } 
+                            else {
+                                // Якщо термінал заповнений, пробуємо сховище
+                                let res = creep.transfer(storage, resourceType);
+                                if (res == ERR_NOT_IN_RANGE) {
+                                    creep.moveTo(storage, {visualizePathStyle: {stroke: '#ffffff'}});
+                                } else if (res == ERR_FULL || res == ERR_INVALID_TARGET) {
+                                    // Якщо сховище теж повне - скидаємо на підлогу (або просто зупиняємось, щоб не ламати loop)
+                                    creep.drop(resourceType);
+                                }
                             }
                         }
                     }
@@ -141,6 +161,35 @@ var roleLinkerStorage = {
                             }
                             return;
                         }
+                    }
+                }
+            }
+        }
+
+       // ПРІОРИТЕТ 3.5: ЕВАКУАЦІЯ НАДЛИШКІВ ЗІ СХОВИЩА В ТЕРМІНАЛ (ТІЛЬКИ ЯКЩО Є МІСЦЕ)
+        if (storage && terminal) {
+            for (let resourceType in storage.store) {
+                if (resourceType === RESOURCE_ENERGY) continue;
+
+                let maxAllowed = limits.get(STRUCTURE_STORAGE, resourceType).max;
+                if (maxAllowed !== undefined && storage.store[resourceType] > maxAllowed) {
+                    
+                    // Перевіряємо, чи є взагалі куди нести в термінал!
+                    let terminalLimit = limits.get(STRUCTURE_TERMINAL, resourceType).max || 0;
+                    let currentInTerminal = terminal.store[resourceType] || 0;
+                    
+                    // Якщо термінал вже забитий до ліміту або фізично немає місця - пропускаємо
+                    if (currentInTerminal >= terminalLimit || terminal.store.getFreeCapacity() === 0) {
+                        continue; 
+                    }
+
+                    let amountToEvacuate = Math.min(creep.store.getFreeCapacity(), storage.store[resourceType] - maxAllowed, terminalLimit - currentInTerminal);
+                    
+                    if (amountToEvacuate > 0) {
+                        if (creep.withdraw(storage, resourceType, amountToEvacuate) == ERR_NOT_IN_RANGE) {
+                            creep.moveTo(terminal, {visualizePathStyle: {stroke: '#ff0000'}});
+                        }
+                        return;
                     }
                 }
             }

@@ -70,7 +70,7 @@ var roleRemoteHauler = {
             if (!target) {
                 target = creep.pos.findClosestByRange(FIND_STRUCTURES, {
                     filter: (s) => s.structureType === STRUCTURE_CONTAINER &&
-                                   s.store.getFreeCapacity(RESOURCE_ENERGY) > 0
+                                   s.store.getFreeCapacity(RESOURCE_ENERGY) > 750
                 });
             }
 
@@ -110,7 +110,7 @@ var roleRemoteHauler = {
            
             for (let id of containerIds) {
                 let obj = Game.getObjectById(id);
-                if (obj && obj.store.getUsedCapacity(RESOURCE_ENERGY) >= 800) {
+                if (obj && obj.store.getUsedCapacity(RESOURCE_ENERGY) >= 750) {
                     candidates.push(obj);
                 }
             }

@@ -2,34 +2,36 @@ var marketManager = {
     // Базові налаштування ринку
     config: {
         ENABLE_MANAGE_ORDERS: true,       // true = створювати власні ордери, false = повністю вимкнути
-        MANAGE_ORDERS_FREQUENCY: 25,     // запускати Етап 4 раз на 100 тіків (приблизно кожні 5 хв)
+        MANAGE_ORDERS_FREQUENCY: 2,     // запускати Етап 4 раз на 100 тіків (приблизно кожні 5 хв)
 
         TERMINAL_ENERGY_BUFFER: 40000, // Скільки енергії тримати в терміналі для відправок / оплати доставки
         TRADE_AMOUNT: 4000,            // Розмір однієї партії для продажу/пересилки/закупівлі
-        SURPLUS_THRESHOLD: 15000,      // Загальний поріг для твоїх мінералів (якщо більше — продаємо)
+        SURPLUS_THRESHOLD: 9000,      // Загальний поріг для твоїх мінералів (якщо більше — продаємо)
         
         SELL_THRESHOLDS: {
-            [RESOURCE_BATTERY]: 40000,       // Батареї продаємо тільки якщо їх більше 30к
+            [RESOURCE_BATTERY]: 5000,       // Батареї продаємо тільки якщо їх більше 30к
             [RESOURCE_LEMERGIUM_BAR]: 5000,  // Бари продаємо, якщо накопичилось більше 6к
-            [RESOURCE_KEANIUM_BAR]: 45000,
-            [RESOURCE_OXIDANT]: 25000,
+            [RESOURCE_KEANIUM_BAR]: 5000,
+            [RESOURCE_OXIDANT]: 5000,
             // [RESOURCE_PURIFIER]: 25000,
             
             // // Базові мінерали (наприклад, продаємо тільки надлишки вище 20к)
-            [RESOURCE_HYDROGEN]: 20000,
-            [RESOURCE_OXYGEN]: 55000,
+            [RESOURCE_HYDROGEN]: 9000,
+            [RESOURCE_OXYGEN]: 9000,
             // [RESOURCE_UTRIUM]: 20000,
             // [RESOURCE_LEMERGIUM]: 25000,     // Захист: продаємо лише якщо вище 25к (для фабрики)
             // [RESOURCE_KEANIUM]: 20000,
             // [RESOURCE_ZYNTHIUM]: 20000,
-            [RESOURCE_CATALYST]: 10000
+            [RESOURCE_CATALYST]: 19500,
+            [RESOURCE_POWER] : 19500
+            
         },
         // Мінімальні ціни продажу (Запобіжник: ціна SELL-ордера ніколи не впаде нижче цих значень)
         MIN_PRICES: {
             [RESOURCE_POWER]: 400,
-            [RESOURCE_BATTERY]: 450,
+            [RESOURCE_BATTERY]: 400,
             // [RESOURCE_OXIDANT]: 2200.5,
-            // [RESOURCE_PURIFIER]: 4500.05,
+            [RESOURCE_HYDROGEN]: 500.05,
             // [RESOURCE_KEANIUM_BAR]: 700,
             [RESOURCE_KEANIUM]: 100,
             [RESOURCE_OXYGEN]: 500,
@@ -53,7 +55,7 @@ var marketManager = {
                 maxAmount: 10000,     // Нам потрібно .... для фабрики
                 maxPrice: 180,        // Купуємо не дорожче ніж ...
                 TRADE_AMOUNT: 8000,
-                sellThreshold: 30000  // Продаємо лише якщо накопичилось більше... (захист від зациклення)
+                // sellThreshold: 30000  // Продаємо лише якщо накопичилось більше... (захист від зациклення)
             },
             [RESOURCE_KEANIUM]: {
                 // maxAmount: 20000,     // Нам потрібно .... для фабрики
