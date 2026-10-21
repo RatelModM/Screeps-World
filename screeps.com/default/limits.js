@@ -3,7 +3,7 @@ const limits = {
     // ГОЛОВНИЙ СКЛАД (Storage)
     // =========================================================================
     storage: {
-        energy: { target: 300000, max: 500000 },
+        energy: { target: 100000, max: 600000 },
         battery: { target: 40000,  max: 60000 },
         U:        { target: 10000,  max: 100000 },
         K:        { target: 10000,  max: 100000 },
@@ -15,7 +15,7 @@ const limits = {
  //  (Storage)
     // =========================================================================
     terminal: {
-        energy:   { target: 50000, max: 55000 },
+        energy:   { target: 35000, max: 50000 },
         purifier: { target: 9000,  max: 10000},
         battery:  { target: 5000,  max: 10000 },
         power:    { target: 5000,  max: 10000 },

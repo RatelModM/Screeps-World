@@ -19,42 +19,57 @@ var roleLinkerStorage = {
             for (let resourceType in creep.store) {
                 if (creep.store[resourceType] > 0) {
                     
-                    // А. Якщо несемо ЕНЕРГІЮ
-                    if (resourceType === RESOURCE_ENERGY) {
-                        let storageEnergyTarget = limits.get(STRUCTURE_STORAGE, RESOURCE_ENERGY).target;
-                        let factoryEnergyTarget = limits.get(STRUCTURE_FACTORY, RESOURCE_ENERGY).target;
-                        let storageEnergyMax = limits.get(STRUCTURE_STORAGE, RESOURCE_ENERGY).max;
-                        let factoryEnergyMax = limits.get(STRUCTURE_FACTORY, RESOURCE_ENERGY).max;
-                        
-                        let terminalEnergyTarget = limits.get(STRUCTURE_TERMINAL, RESOURCE_ENERGY).target || limits.get(STRUCTURE_TERMINAL, RESOURCE_ENERGY).max;
-                        let totalStorageEnergy = storage.store[RESOURCE_ENERGY] + creep.store[RESOURCE_ENERGY];
+                   // А. Якщо несемо ЕНЕРГІЮ
+                if (resourceType === RESOURCE_ENERGY) {
+                    let storageEnergyTarget = limits.get(STRUCTURE_STORAGE, RESOURCE_ENERGY).target;
+                    let factoryEnergyTarget = limits.get(STRUCTURE_FACTORY, RESOURCE_ENERGY).target;
+                    let storageEnergyMax = limits.get(STRUCTURE_STORAGE, RESOURCE_ENERGY).max;
+                    let factoryEnergyMax = limits.get(STRUCTURE_FACTORY, RESOURCE_ENERGY).max;
+                    
+                    let terminalEnergyMax = limits.get(STRUCTURE_TERMINAL, RESOURCE_ENERGY).max;
+                    let terminalEnergyTarget = limits.get(STRUCTURE_TERMINAL, RESOURCE_ENERGY).target ;
+                    
+                    let totalStorageEnergy = storage.store[RESOURCE_ENERGY] + creep.store[RESOURCE_ENERGY];
 
-                        if (storage && totalStorageEnergy < storageEnergyTarget) {
-                            if (creep.transfer(storage, RESOURCE_ENERGY) == ERR_NOT_IN_RANGE) {
-                                creep.moveTo(storage, {visualizePathStyle: {stroke: '#ffffff'}});
-                            }
-                        } 
-                        else if (factory && factory.store[RESOURCE_ENERGY] < factoryEnergyTarget) {
-                            if (creep.transfer(factory, RESOURCE_ENERGY) == ERR_NOT_IN_RANGE) {
-                                creep.moveTo(factory, {visualizePathStyle: {stroke: '#00ff00'}});
-                            }
-                        } 
-                        else if (terminal && terminal.store[RESOURCE_ENERGY] < terminalEnergyTarget) {
-                            if (creep.transfer(terminal, RESOURCE_ENERGY) == ERR_NOT_IN_RANGE) {
-                                creep.moveTo(terminal, {visualizePathStyle: {stroke: '#ffaa00'}});
-                            }
-                        } 
-                        else if (storage && storage.store[RESOURCE_ENERGY] < storageEnergyMax) {
-                            if (creep.transfer(storage, RESOURCE_ENERGY) == ERR_NOT_IN_RANGE) {
-                                creep.moveTo(storage, {visualizePathStyle: {stroke: '#ffffff'}});
-                            }
-                        } 
-                        else if (factory && factory.store[RESOURCE_ENERGY] < factoryEnergyMax) {
-                            if (creep.transfer(factory, RESOURCE_ENERGY) == ERR_NOT_IN_RANGE) {
-                                creep.moveTo(factory, {visualizePathStyle: {stroke: '#ff00ff'}});
-                            }
+                    
+                    // Стандартний розподіл, якщо є вільне місце
+                    if (storage && totalStorageEnergy < storageEnergyTarget) {
+                        if (creep.transfer(storage, RESOURCE_ENERGY) == ERR_NOT_IN_RANGE) {
+                            creep.moveTo(storage, {visualizePathStyle: {stroke: '#ffffff'}});
+                        }
+                    } 
+                    else if (terminal && terminal.store[RESOURCE_ENERGY] < terminalEnergyTarget) {
+                        if (creep.transfer(terminal, RESOURCE_ENERGY) == ERR_NOT_IN_RANGE) {
+                            creep.moveTo(terminal, {visualizePathStyle: {stroke: '#ffaa00'}});
+                        }
+                    } 
+                    else if (factory && factory.store[RESOURCE_ENERGY] < factoryEnergyTarget) {
+                        if (creep.transfer(factory, RESOURCE_ENERGY) == ERR_NOT_IN_RANGE) {
+                            creep.moveTo(factory, {visualizePathStyle: {stroke: '#00ff00'}});
+                        }
+                    } 
+                    // else if (terminal && terminal.store[RESOURCE_ENERGY] < terminalEnergyTarget) {
+                    //     if (creep.transfer(terminal, RESOURCE_ENERGY) == ERR_NOT_IN_RANGE) {
+                    //         creep.moveTo(terminal, {visualizePathStyle: {stroke: '#ffaa00'}});
+                    //     }
+                    // } 
+                    else if (terminal && terminal.store[RESOURCE_ENERGY] < terminalEnergyMax) {
+                        if (creep.transfer(terminal, RESOURCE_ENERGY) == ERR_NOT_IN_RANGE) {
+                            creep.moveTo(terminal, {visualizePathStyle: {stroke: '#ffaa00'}});
+                        }
+                    } 
+                    else if (storage && storage.store[RESOURCE_ENERGY] < storageEnergyMax) {
+                        if (creep.transfer(storage, RESOURCE_ENERGY) == ERR_NOT_IN_RANGE) {
+                            creep.moveTo(storage, {visualizePathStyle: {stroke: '#ffffff'}});
+                        }
+                    } 
+                    
+                    else if (factory && factory.store[RESOURCE_ENERGY] < factoryEnergyMax) {
+                        if (creep.transfer(factory, RESOURCE_ENERGY) == ERR_NOT_IN_RANGE) {
+                            creep.moveTo(factory, {visualizePathStyle: {stroke: '#ff00ff'}});
                         }
                     }
+                }
                     // Б. Якщо несемо МІНЕРАЛИ або СТИСНУТІ БАРИ
                     else {
                         let factoryTarget = limits.get(STRUCTURE_FACTORY, resourceType).target;

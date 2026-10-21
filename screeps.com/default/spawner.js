@@ -176,7 +176,7 @@ module.exports = function(counts) {
                 s1_2.spawnCreep([CLAIM, MOVE, MOVE, MOVE], 'Claimer_' + Game.time, {
                     memory: {
                         role: 'claimer',
-                        targetRoom: 'W23S29',
+                        targetRoom: 'W29S26',
                     }
                 });
             }
@@ -193,7 +193,7 @@ module.exports = function(counts) {
                         }
                     });
             }
-            else if (remoteBuilderS1.length < 0) {
+            else if (remoteBuilderS1.length < 1) {
                 s1_2.spawnCreep([WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK,
                     WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK,
                     CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY,
@@ -202,7 +202,7 @@ module.exports = function(counts) {
                     MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE], 'RemoteBuilder_' + Game.time, {
                     memory: {
                         role: 'remoteBuilder',
-                        targetRoom: "W27S27",
+                        targetRoom: "W29S26",
                         homeRoom: 'W29S28', // Твоя основна кімната
                         building: false
                     }
@@ -260,7 +260,8 @@ module.exports = function(counts) {
                 });
             }
             else if (remoteBuilderS2.length < 0) {
-                s2.spawnCreep([WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK,
+                s2.spawnCreep([WORK, 
+                    WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK,
                     WORK, WORK, 
                     CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY,
                     CARRY, CARRY, CARRY,
@@ -269,7 +270,7 @@ module.exports = function(counts) {
                     MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE], 'RemoteBuilder_S2' + Game.time, {
                     memory: {
                         role: 'remoteBuilder',
-                        targetRoom: "W28S27",
+                        targetRoom: "W27S27",
                         homeRoom: 'W27S29', // Твоя основна кімната
                         building: false
                     }
@@ -750,7 +751,7 @@ module.exports = function(counts) {
                      MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE],
                     'upgrader' + Game.time, { memory: { role: 'upgrader', targetRoom: 'W29S27', linkId: '6a21b479d1a6e8ded3dbf184' } });
             }
-             else if (reservers4_2.length < 1) {
+             else if (reservers4_2.length < 0) {
                 s4.spawnCreep([CLAIM, CLAIM, MOVE, MOVE, MOVE], 'ReserverW29S26_' + Game.time, {
                     memory: {
                         role: 'reserver',
@@ -1288,7 +1289,7 @@ module.exports = function(counts) {
                     memory: { role: 'mineralMIner', targetRoom: 'W28S26' }
                 });
             }
-            else if (defenderS7_1.length < 1) {
+            else if (defenderS7_1.length < 0) {
                 s7.spawnCreep([TOUGH, TOUGH, TOUGH, TOUGH, TOUGH,
                     WORK, WORK, WORK, WORK,
                     CARRY, CARRY, CARRY, CARRY,
@@ -1377,10 +1378,10 @@ module.exports = function(counts) {
                 ],
                     'sherpa7' + Game.time, { 
              memory: { role: 'sherpa',
-                        targetRoom: 'W29S26',               // Звідки забирати
-                        targetId: '6ace6343d1511f5c2b87043f', // ID контейнера/термінала-джерела
-                        homeRoom: 'W28S26',               // Куди нести
-                        deliveryId: '6a6f6bfd3b087e367770b181', // ID цільового об'єкта (наприклад, Сховище)
+                        targetRoom: 'W28S26',               // Звідки забирати
+                        targetId: '6a6f6bfd3b087e367770b181', // ID контейнера/термінала-джерела
+                        homeRoom: 'W29S26',               // Куди нести
+                        deliveryId: '6ace318f68355966ad919cf0', // ID цільового об'єкта (наприклад, Сховище)
                         // resourceType: RESOURCE_LEMERGIUM 
                         } 
                 });

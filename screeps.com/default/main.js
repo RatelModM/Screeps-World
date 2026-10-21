@@ -92,7 +92,7 @@ module.exports.loop = function () {
             // === ЛОГІКА ВЕЖ ===
 
         // 1. Перевіряємо ремонт лише кожні 5 тіків (економить ~80% CPU)
-        const shouldRepair = (Game.time % 1 === 0);
+        const shouldRepair = (Game.time %  5 === 0);
 
         // 2. Групуємо вежі за кімнатами
         let towersByRoom = {};
@@ -135,9 +135,9 @@ module.exports.loop = function () {
                 // Якщо доріг немає — шукаємо стіни/рампарти
                 if (!urgentRepair) {
                 defensiveRepair = room.find(FIND_STRUCTURES, {
-                    filter: (s) => s.structureType === STRUCTURE_RAMPART && s.hits < 550000
+                    filter: (s) => s.structureType === STRUCTURE_RAMPART && s.hits < 900000
                 })[0] || room.find(FIND_STRUCTURES, {
-                    filter: (s) => s.structureType === STRUCTURE_WALL && s.hits < 550000
+                    filter: (s) => s.structureType === STRUCTURE_WALL && s.hits <850000
                 })[0];
             }
             }
@@ -201,5 +201,5 @@ module.exports.loop = function () {
 
         console.log(`🪣 Bucket: ${Game.cpu.bucket} / 10000 | CPU Used: ${Game.cpu.getUsed().toFixed(2)}`);
     });
-    Game.cpu.generatePixel()
+    // Game.cpu.generatePixel()
 };

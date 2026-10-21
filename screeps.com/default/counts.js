@@ -108,7 +108,7 @@ module.exports = function() {
                 else if (mem.sourceId === '55db3132efa8e3fe66e0488a') counts.remoteMiners3_1.push(creep);
                 else if (mem.sourceId === '55db3132efa8e3fe66e0488c') counts.remoteMiners3_2.push(creep);
                 else if (mem.sourceId === '55db3133efa8e3fe66e0488e1') counts.remoteMiners4_3.push(creep);
-                else if (mem.sourceId === '55db3115efa8e3fe66e047c1') counts.remoteMiners4_4.push(creep);
+                else if (mem.sourceId === '55db3115efa8e3fe66e047c1' && (creep.spawning || creep.ticksToLive > 153)) { counts.remoteMiners4_4.push(creep);}
                 else if (mem.sourceId === '55db3116efa8e3fe66e047c5') counts.remoteMiners4_1.push(creep);
                 else if (mem.sourceId === '55db3116efa8e3fe66e047c6') counts.remoteMiners4_2.push(creep);
                 else if (mem.sourceId === '55db3117efa8e3fe66e047cd') counts.remoteMiners5_1.push(creep);
@@ -127,7 +127,7 @@ module.exports = function() {
                 break;
 
             case 'remoteBuilder':
-                if (mem.homeRoom === "W29S28"&& (creep.spawning || creep.ticksToLive > 500)) {  counts.remoteBuilderS1.push(creep);}
+                if (mem.homeRoom === "W29S28"&& (creep.spawning || creep.ticksToLive > 400)) {  counts.remoteBuilderS1.push(creep);}
                 else if (mem.homeRoom === "W27S29"&& (creep.spawning || creep.ticksToLive > 300)) {  counts.remoteBuilderS2.push(creep);}
                 break;
 
@@ -143,7 +143,7 @@ module.exports = function() {
 
             case 'sherpa':
                 if (mem.homeRoom === "W28S27") counts.Sherpa3.push(creep);
-                else if (mem.homeRoom === "W28S26") counts.Sherpa7.push(creep);
+                else if (mem.homeRoom === "W29S26"&& (creep.spawning || creep.ticksToLive > 75)) { counts.Sherpa7.push(creep);}
                 
                 
                 break;

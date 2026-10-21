@@ -49,8 +49,8 @@ module.exports = function() {
     // === SPAWN 7 ===
     const targetS7 = '6a6efc3a6ada3760776043e3';
     const targetS7_1 = '6a6f6bfd3b087e367770b181';
-    processLink('6a8712856c26a041aea28e4b', targetS7);
-    processLink('6a6f6bfd3b087e367770b181', targetS7,100);
+    processLink('6a8712856c26a041aea28e4b', targetS7_1);
+    // processLink('6a6f6bfd3b087e367770b181', targetS7,100);
     processLink('6a7b085848a56fe4b8ff521c', targetS7,);
 
      // === SPAWN 8 ===

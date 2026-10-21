@@ -173,13 +173,13 @@ var roleDefender = {
         }
     },
 
-    // ЛОГІКА ЛІКУВАННЯ (Тільки якщо HP < 50%)
+    // ЛОГІКА ЛІКУВАННЯ (Тільки якщо HP < 80%)
     healLogic: function(creep, hasHeal) {
         if (!hasHeal) return false;
 
-        // Пошук себе або союзника, у якого залишилось менше 50% HP
+        // Пошук себе або союзника, у якого залишилось менше 80% HP
         let injuredAlly = creep.pos.findClosestByRange(FIND_MY_CREEPS, {
-            filter: (c) => c.hits < (c.hitsMax * 0.5)
+            filter: (c) => c.hits < (c.hitsMax * 0.8)
         });
 
         if (injuredAlly) {
