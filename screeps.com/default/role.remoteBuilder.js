@@ -78,7 +78,7 @@ var roleRemoteBuilder = {
                 
                 // 1. Спочатку підбираємо те, що впало (Dropped)
                 let dropped = creep.pos.findClosestByRange(FIND_DROPPED_RESOURCES, {
-                    filter: r => r.resourceType == RESOURCE_ENERGY && r.amount > 100
+                    filter: r => r.resourceType == RESOURCE_ENERGY && r.amount > 400
                 });
                 
                 if(dropped) {
@@ -89,19 +89,19 @@ var roleRemoteBuilder = {
                 let source = null;
 
                 // Перевіряємо чи є Storage І чи є в ньому енергія
-                if (creep.room.storage && creep.room.storage.store[RESOURCE_ENERGY] > 4000) {
+                if (creep.room.storage && creep.room.storage.store[RESOURCE_ENERGY] > 10000) {
                     source = creep.room.storage;
                 } else {
                     // Якщо Storage порожній або його немає — шукаємо найближчий контейнер
                     source = creep.pos.findClosestByRange(FIND_STRUCTURES, {
                         filter: (s) => s.structureType == STRUCTURE_CONTAINER && 
-                                    s.store[RESOURCE_ENERGY] > 500 
+                                    s.store[RESOURCE_ENERGY] > 750 
                     });
                 }
 
                 if(source) {
                     if(creep.withdraw(source, RESOURCE_ENERGY) == ERR_NOT_IN_RANGE) {
-                        creep.moveTo(source, { reusePath: 50, maxRooms: 1 });
+                        creep.moveTo(source, { reusePath: 30, maxRooms: 1 });
                     }
                 }
                 else {

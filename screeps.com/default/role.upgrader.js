@@ -42,7 +42,7 @@ var roleUpgrader = {
             // Пріоритет 1: Конкретний лінк за ID з пам'яті кріпа
             if (creep.memory.linkId) {
                 let specificLink = Game.getObjectById(creep.memory.linkId);
-                if (specificLink && specificLink.store[RESOURCE_ENERGY] > 5000) {
+                if (specificLink && specificLink.store[RESOURCE_ENERGY] > 1900) {
                     target = specificLink;
                 }
             }

@@ -45,15 +45,15 @@ var roleRemoteHauler = {
                 return;
             }
 
-            // --- ПОШУК ЦІЛІ ВДОМА ---
+           // --- ПОШУК ЦІЛІ ВДОМА ---
             let target = null;
-           
-            // КРОК A: Перевірка конкретного Link (із linkId або deliveryId)
-            let specificId = creep.memory.linkId || creep.memory.deliveryId;
+
+            // КРОК A: Універсальна перевірка конкретного ID (linkId, deliveryId, або containerId)
+            let specificId = creep.memory.linkId || creep.memory.deliveryId || creep.memory.containerId;
             if (specificId) {
                 let obj = Game.getObjectById(specificId);
-                // Перевіряємо, що об'єкт є саме Лінком і в ньому є вільне місце
-                if (obj && obj.structureType === STRUCTURE_LINK && obj.store.getFreeCapacity(RESOURCE_ENERGY) > 0) {
+                // Перевіряємо, чи об'єкт існує і чи є в ньому вільне місце для енергії
+                if (obj && obj.store && obj.store.getFreeCapacity(RESOURCE_ENERGY) > 0) {
                     target = obj;
                 }
             }

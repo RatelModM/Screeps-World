@@ -134,7 +134,7 @@ var roleDefender = {
                         }
                     } else {
                         let containerToRepair = creep.pos.findClosestByRange(FIND_STRUCTURES, {
-                            filter: (s) => s.structureType == STRUCTURE_CONTAINER && s.hits < s.hitsMax
+                            filter: (s) => s.structureType == STRUCTURE_CONTAINER && s.hits < s.hitsMax * 0.6
                         });
 
                         if (containerToRepair) {
@@ -144,7 +144,7 @@ var roleDefender = {
                             }
                         } else {
                             let roadToRepair = creep.pos.findClosestByRange(FIND_STRUCTURES, {
-                                filter: (s) => s.structureType == STRUCTURE_ROAD && s.hits < s.hitsMax
+                                filter: (s) => s.structureType == STRUCTURE_ROAD && s.hits < s.hitsMax  * 0.9
                             });
 
                             if (roadToRepair) {

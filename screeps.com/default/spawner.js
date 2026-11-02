@@ -4,15 +4,15 @@ module.exports = function(counts) {
         harvesters, harvesters2, harvesters3, harvesters4, harvesters5, harvesters6,harvesters7,harvesters9,
         upgraderS1, upgraderS2, upgraderS3, upgraderS4, upgraderS5, upgraderS6, upgraderS7, upgraderS8, upgraderS9,
         builders, builders2, builders3, builders4,
-        defenderS1_1, defenderS2_1, defenderS2_2, defenderS3_1, defenderS3_2, defenderS4_1, defenderS5_1, defenderS7_1,
+        defenderS1_1, defenderS2_1, defenderS2_2, defenderS3_1, defenderS3_2, defenderS4_1, defenderS5_1, defenderS7_1,defenderS6_1,
         miner, minersOnSource,
         minerS2_1, minerS2_2, minerS3_1, minerS3_2, minerS5_1, minerS5_2, minerS6_1, minerS6_2, minerS7_1, minerS7_2, minerS8_1, minerS8_2, minerS9_1, minerS9_2,
         haulerS1, haulerS2, haulerS3, haulerS4, haulerS5, haulerS6, haulerS7, haulerS8, haulerS9,
         remoteBuilderS1, remoteBuilderS2,
-        reservers1_1, reservers2_1, reservers2_2, reservers3_1, reservers4_1, reservers4_2, reservers5_1,
+        reservers1_1, reservers2_1, reservers2_2, reservers3_1, reservers4_1, reservers4_2, reservers5_1, reservers6_1,
         Sherpa3, Sherpa7,SpawnHaulerS2, SpawnHaulerS3, SpawnHaulerS4, SpawnHaulerS5, SpawnHaulerS6,
         remoteMiners1_1, remoteMiners1_2, remoteMiners2_1, remoteMiners2_2, remoteMiners2_3, remoteMiners2_4,
-        remoteMiners3_1, remoteMiners3_2, remoteMiners4_3, remoteMiners4_4, remoteMiners4_1, remoteMiners4_2, remoteMiners5_1,
+        remoteMiners3_1, remoteMiners3_2, remoteMiners4_3, remoteMiners4_4, remoteMiners4_1, remoteMiners4_2, remoteMiners5_1, remoteMiners6_1, remoteMiners6_2,
         remoteMinerHauler2_1, remoteMinerHauler3_1, remoteMinerHauler4_1, remoteMinerHauler4_2,remoteMinerHauler6,remoteMinerHauler9,
         MineralMiner_1, MineralMiner_2, MineralMiner_3, MineralMiner_4, MineralMiner_5, MineralMiner_6, MineralMiner_7, MineralMiner_8, MineralMiner_9,
         remoteHaulers1_1, remoteHaulers2_1, remoteHaulers2_2, remoteHaulers3_1, remoteHaulers4_1, remoteHaulers5_1, remoteHaulers6_1,remoteHaulers7,
@@ -63,7 +63,7 @@ module.exports = function(counts) {
                     {
                         memory: {
                             role: 'linkerStorage',
-                            linkId: '6a1a9ad106382f425a860ee9'
+                            linkId: '6ae073e9d452ee82b309d54f'
                         }
                     });
             }
@@ -92,7 +92,7 @@ module.exports = function(counts) {
                 });
             }
 
-            else if (reservers1_1.length < 1) {
+            else if (reservers1_1.length < 0) {
                 s1.spawnCreep([CLAIM, CLAIM, MOVE, MOVE, MOVE], 'ReserverW28S28_' + Game.time, {
                     memory: {
                         role: 'reserver',
@@ -101,12 +101,12 @@ module.exports = function(counts) {
                 });
             }
             else if (remoteHaulers1_1.length < 1) {
-                s1.spawnCreep([CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY,
+                s1.spawnCreep([CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY,CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY,
                     MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, HEAL], 'R_HaulerW28S28' + Game.time, {
                     memory: {
                         role: 'remoteHauler',
-                        homeRoom: 'W29S28',
-                        deliveryId: '6a2fa1f5a9c1c077f350c3f7',
+                        homeRoom: 'W28S28',
+                        deliveryId: '6ae717b3bacde3adbd104e5f',
                         targetRoom: 'W28S28',
                         containerIds: [
                             '6a6afe74cbcf7171477b292b',
@@ -138,7 +138,7 @@ module.exports = function(counts) {
                     });
                 }
             }
-            else if (MineralMiner_1.length < 1 && s1.room.find(FIND_MINERALS)[0].mineralAmount > 0) {
+            else if (MineralMiner_1.length < 1 && s1_2.room.find(FIND_MINERALS)[0].mineralAmount > 0) {
                 s1_2.spawnCreep([WORK, WORK, WORK, WORK, CARRY, CARRY, MOVE, MOVE, MOVE], 'MMiner2_' + Game.time, {
                     memory: {
                         role: 'mineralMIner',
@@ -147,10 +147,10 @@ module.exports = function(counts) {
                 });
             }
 
-            else if (defenderS1_1.length < 1) {
-                s1_2.spawnCreep([TOUGH, TOUGH, TOUGH, TOUGH, TOUGH,
-                    WORK, WORK, WORK, WORK,
-                    CARRY, CARRY, CARRY, CARRY,
+            else if (defenderS1_1.length < 0) {
+                s1_2.spawnCreep([
+                    WORK, WORK, WORK, WORK,WORK, WORK, WORK, WORK,
+                    CARRY, CARRY, CARRY, CARRY,CARRY, CARRY, CARRY, CARRY,
                     MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE,
                     MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE,
                     RANGED_ATTACK, RANGED_ATTACK, RANGED_ATTACK,
@@ -176,12 +176,12 @@ module.exports = function(counts) {
                 s1_2.spawnCreep([CLAIM, MOVE, MOVE, MOVE], 'Claimer_' + Game.time, {
                     memory: {
                         role: 'claimer',
-                        targetRoom: 'W29S26',
+                        targetRoom: 'W28S28',
                     }
                 });
             }
             else if (upgraderS1.length < 1) {
-                s1_2.spawnCreep([WORK, WORK, WORK, WORK, WORK, WORK, 
+                s1_2.spawnCreep([WORK, WORK, WORK,
                     CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY,
                     CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY,
                     MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE], 'upgrader' + Game.time,
@@ -189,11 +189,11 @@ module.exports = function(counts) {
                         memory: {
                             role: 'upgrader',
                             targetRoom: 'W29S28',
-                            linkId: '6a1ac4cb4f03e8f542254857'
+                            linkId: '6adf98067644769e920ed834'
                         }
                     });
             }
-            else if (remoteBuilderS1.length < 1) {
+            else if (remoteBuilderS1.length <1) {
                 s1_2.spawnCreep([WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK,
                     WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK,
                     CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY,
@@ -208,7 +208,61 @@ module.exports = function(counts) {
                     }
                 });
             }
+            else if (Sherpa3.length < 0) {
+                s1_2.spawnCreep([ CARRY, CARRY, CARRY, CARRY, CARRY, CARRY,CARRY,CARRY,CARRY, CARRY, CARRY, 
+                     MOVE, MOVE, MOVE, MOVE,MOVE, MOVE, MOVE, MOVE, MOVE,MOVE, MOVE, MOVE, MOVE, MOVE,MOVE, MOVE, MOVE, MOVE, MOVE,
+                   
+                ],
+                    'sherpa3' + Game.time, { 
+             memory: { role: 'sherpa',
+                        targetRoom: 'W29S28',               // Звідки забирати
+                        targetId: '6adf98067644769e920ed834', // ID контейнера/термінала-джерела
+                        homeRoom: 'W29S28',               // Куди нести
+                        deliveryId: '6ae08815683559de11967d33', // ID цільового об'єкта (наприклад, Сховище)
+                        // resourceType: RESOURCE_LEMERGIUM 
+                        } 
+                });
+
+             }
         }
+            
+        let s1_3 = Game.spawns['Spawn1_3'];
+        if (!s1_3.spawning) {
+              if (miner.length < 2) {
+                if (minersOnSource.length < 1) {
+                    s1_3.spawnCreep([WORK, WORK, WORK, WORK, WORK, CARRY, MOVE, MOVE], 'Miner1_' + Game.time, {
+                        memory: {
+                            role: 'miner',
+                            targetSourceId: '55db3116efa8e3fe66e047c9'
+                        }
+                    });
+                }
+                else {
+                    s1_3.spawnCreep([WORK, WORK, WORK, WORK, WORK, CARRY, MOVE, MOVE], 'Miner1_2_' + Game.time, {
+                        memory: {
+                            role: 'miner',
+                            targetSourceId: '55db3116efa8e3fe66e047cb'
+                        }
+                    });
+                }
+            }
+            else if (remoteBuilderS1.length < 1) {
+                s1_3.spawnCreep([WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK,
+                    WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK,
+                    CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY,
+                    CARRY, CARRY, CARRY,
+                    MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE,
+                    MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE], 'RemoteBuilder_' + Game.time, {
+                    memory: {
+                        role: 'remoteBuilder',
+                        targetRoom: "W28S28",
+                        homeRoom: 'W29S28', // Твоя основна кімната
+                        building: false
+                    }
+                });
+            }
+        }
+      
         // --- СПАВНЕР 2
         let s2 = Game.spawns['Spawn2'];
         if (s2 && !s2.spawning) { 
@@ -259,7 +313,7 @@ module.exports = function(counts) {
                     memory: { role: 'mineralMIner', targetRoom: 'W27S29' }
                 });
             }
-            else if (remoteBuilderS2.length < 0) {
+            else if (remoteBuilderS2.length < 1) {
                 s2.spawnCreep([WORK, 
                     WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK,
                     WORK, WORK, 
@@ -270,7 +324,7 @@ module.exports = function(counts) {
                     MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE], 'RemoteBuilder_S2' + Game.time, {
                     memory: {
                         role: 'remoteBuilder',
-                        targetRoom: "W27S27",
+                        targetRoom: "W27S28",
                         homeRoom: 'W27S29', // Твоя основна кімната
                         building: false
                     }
@@ -504,55 +558,38 @@ module.exports = function(counts) {
         }
 
         // --- СПАВНЕР 3 
-        let s3_1 = Game.spawns['Spawn3_1'];
-        if (s3_1 && !s3_1.spawning) {    
-           
+        // let s3_1 = Game.spawns['Spawn3_1'];
+        // if (s3_1 && !s3_1.spawning) {    
+              
+          
 
-          if (LinkerStorage3.length < 1) {
-                s3_1.spawnCreep([CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, MOVE, MOVE, MOVE],
-                     'linkStorage3'+ Game.time, {
-                    memory: {
-                        role: 'linkerStorage',
-                        linkId: '6a58f9655ef34826f219d8ad'
-                    }
-                });
-            }
-            
-
-            else if (Sherpa3.length < 0) {
-                s3_1.spawnCreep([ CARRY, CARRY, CARRY, CARRY,CARRY,CARRY, CARRY, CARRY, CARRY,CARRY,CARRY, CARRY, CARRY, CARRY,CARRY,CARRY, CARRY, CARRY, CARRY,CARRY,
-                     MOVE, MOVE, MOVE, MOVE,MOVE, MOVE, MOVE, MOVE, MOVE,MOVE, MOVE, MOVE, MOVE, MOVE,MOVE, MOVE, MOVE, MOVE, MOVE,MOVE, MOVE, MOVE, MOVE, MOVE,MOVE,
+        // if (Sherpa3.length < 0) {
+        //         s3_1.spawnCreep([ CARRY, CARRY, CARRY, CARRY,CARRY,CARRY, CARRY, CARRY, CARRY,CARRY,CARRY, CARRY, CARRY, CARRY,CARRY,CARRY, CARRY, CARRY, CARRY,CARRY,
+        //              MOVE, MOVE, MOVE, MOVE,MOVE, MOVE, MOVE, MOVE, MOVE,MOVE, MOVE, MOVE, MOVE, MOVE,MOVE, MOVE, MOVE, MOVE, MOVE,MOVE, MOVE, MOVE, MOVE, MOVE,MOVE,
                    
-                ],
-                    'sherpa3' + Game.time, { 
-             memory: { role: 'sherpa',
-                        targetRoom: 'W27S27',               // Звідки забирати
-                        targetId: '6a0d8a96ef13310f4e99c9c0', // ID контейнера/термінала-джерела
-                        homeRoom: 'W28S27',               // Куди нести
-                        deliveryId: '6acbac78d44e0b8b470bdd41', // ID цільового об'єкта (наприклад, Сховище)
-                        // resourceType: RESOURCE_KEANIUM 
-                        } 
-                });
+        //         ],
+        //             'sherpa3' + Game.time, { 
+        //      memory: { role: 'sherpa',
+        //                 targetRoom: 'W27S27',               // Звідки забирати
+        //                 targetId: '6a255929b80c1269ef135e3f', // ID контейнера/термінала-джерела
+        //                 homeRoom: 'W27S27',               // Куди нести
+        //                 deliveryId: '6a28448bc838d5704e75f27f', // ID цільового об'єкта (наприклад, Сховище)
+        //                 // resourceType: RESOURCE_KEANIUM 
+        //                 } 
+        //         });
 
-             }
-            
-         else if (defenderS3_2.length < 0) {
-                 s3_1.spawnCreep([
-                    RANGED_ATTACK,RANGED_ATTACK,RANGED_ATTACK,RANGED_ATTACK,RANGED_ATTACK,RANGED_ATTACK,
-                    RANGED_ATTACK,RANGED_ATTACK,RANGED_ATTACK,RANGED_ATTACK,RANGED_ATTACK,RANGED_ATTACK,RANGED_ATTACK,RANGED_ATTACK,
-                    RANGED_ATTACK,RANGED_ATTACK,RANGED_ATTACK,RANGED_ATTACK,RANGED_ATTACK,RANGED_ATTACK,RANGED_ATTACK,RANGED_ATTACK,
-                    MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE,MOVE,MOVE,MOVE,
-                     MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE,MOVE,MOVE,MOVE,MOVE,MOVE,
-                     HEAL,HEAL, HEAL], 'sicario3_' + Game.time, {
-                    memory: { role: 'sicario', targetRoom: 'W24S29' }
-                });
-                           }
+        //      }
+           
+        // }
 
-        }
-        let s3 = Game.spawns['Spawn3'];
+        let s3 = Game.spawns['Spawn10'];
         if (s3 && !s3.spawning) { 
 
-            if (haulerS3.length < 1) {
+        //    if (harvesters3.length < 1) {
+        //         s3.spawnCreep([WORK,CARRY,CARRY, MOVE, MOVE ], 'H3_' + Game.time, { memory: { role: 'harvester', targetRoom: 'W29S26' } });
+        //     }
+          
+        if (haulerS3.length < 1) {
                 // 1. Беремо доступну енергію в кімнаті прямо зараз
                 let energy = s3.room.energyAvailable; 
 
@@ -565,105 +602,87 @@ module.exports = function(counts) {
                 let body = [];
 
                 // Якщо енергії менше 150, але є хоча б 100 — створюємо мінімального кріпа [CARRY, MOVE]
-                if (units < 1 && energy >= 100) {
+                if (units < 2 && energy >= 300) {
                     body = [CARRY, MOVE];
-                } else if (units >= 1) {
-                    for (let i = 0; i < units * 2; i++) body.push(CARRY);
+                } else if (units >= 2) {
+                    for (let i = 0; i < units*2; i++) body.push(CARRY);
                     for (let i = 0; i < units; i++) body.push(MOVE);
                 }
 
                 // 4. Спавнимо кріпа (якщо назбиралося хоча б на мінімальний body)
                 if (body.length > 0) {
                     s3.spawnCreep(body, 'haulerS3' + Game.time, { 
-                        memory: { role: 'hauler', targetRoom: 'W27S27' } 
+                        memory: { role: 'hauler', targetRoom: 'W29S26' } 
                     });
                 }
             }
-
-            //     if(SpawnHaulerS3.length < 1) { 
-            //     s3.spawnCreep([CARRY, CARRY,CARRY, CARRY, MOVE, MOVE], 'Spawnhauler'+Game.time,  {memory: {role: 'spawnhauler', targetRoom: 'W27S27'}})
-            // }      
-            else if (harvesters3.length < 0) {
-                s3.spawnCreep([WORK, CARRY, , MOVE, ], 'H3_' + Game.time, { memory: { role: 'harvester', targetRoom: 'W27S27' } });
-            }
             else if (minerS3_1.length < 1) {
-                s3.spawnCreep([WORK, WORK, WORK, WORK, WORK, CARRY, MOVE, MOVE], 'RMinerS31_' + Game.time, {
-                    memory: { role: 'remoteMiner', targetRoom: "W27S27", sourceId: '55db3154efa8e3fe66e04950' }
+                s3.spawnCreep([WORK, WORK, WORK, WORK, WORK, CARRY, MOVE, MOVE, MOVE], 'MinerS3_' + Game.time, {
+                    memory: { role: 'remoteMiner', targetRoom: "W29S26", sourceId: '55db3115efa8e3fe66e047c1' }
                 });
             }
             else if (minerS3_2.length < 1) {
-                s3.spawnCreep([WORK, WORK, WORK, WORK, WORK, CARRY, MOVE, MOVE], 'RMinerS32_' + Game.time, {
-                    memory: { role: 'remoteMiner', targetRoom: "W27S27", sourceId: '55db3154efa8e3fe66e04951' }
+                s3.spawnCreep([WORK, WORK, WORK, WORK, WORK, CARRY, MOVE, MOVE, MOVE], 'MinerS3_' + Game.time, {
+                    memory: { role: 'remoteMiner', targetRoom: "W29S26", sourceId: '55db3115efa8e3fe66e047c3' }
                 });
             }
+            else if (upgraderS3.length <1 ) {
+                // 1. Беремо доступну енергію в кімнаті прямо зараз
+                let energy = s3.room.energyAvailable; 
+
+                // 2. Рахуємо кількість блоків [WORK,CARRY, CARRY, MOVE] (150 energy за блок)
+                let units = Math.floor(energy / 500);
+                
+                // 3. Обмеження гри: максимум 50 деталей на кріпа (16 блоків * 3 = 48 деталей)
+                if (units > 2) units = 2;
+
+                let body = [];
+
+                // Якщо енергії менше 150, але є хоча б 100 — створюємо мінімального кріпа [CARRY, MOVE]
+                if (units < 2 && energy >= 1000) {
+                    body = [WORK, CARRY, MOVE];
+                } else if (units >= 1) {
+                    for (let i = 0; i < units* 3; i++) body.push(WORK);
+                    for (let i = 0; i < units* 2 ; i++) body.push(CARRY);
+                    for (let i = 0; i < units* 2; i++) body.push(MOVE);
+                }
+
+                // 4. Спавнимо кріпа (якщо назбиралося хоча б на мінімальний body)
+                if (body.length > 0) {
+                    s3.spawnCreep(body, 'upgrader' + Game.time, { 
+                        memory: { role: 'upgrader', targetRoom: 'W29S26', linkId: '6addfe7eb7580031380c8e45' } 
+                    });
+                }
+            }
+            else if (LinkerStorage3.length < 1) {
+                s3.spawnCreep([ CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, MOVE, MOVE, MOVE],
+                     'linkStorage3'+ Game.time, {
+                    memory: {
+                        role: 'linkerStorage',
+                        linkId: '6ae7928f050b682c013cc7e4'
+                    }
+                });
+            } 
             else if (MineralMiner_3.length < 1 && s3.room.find(FIND_MINERALS)[0].mineralAmount > 0) {
                 s3.spawnCreep([WORK, WORK, WORK, WORK, CARRY, CARRY, MOVE, MOVE, MOVE], 'MMiner3_' + Game.time, {
-                    memory: { role: 'mineralMIner', targetRoom: 'W27S27' }
+                    memory: { role: 'mineralMIner', targetRoom: 'W29S26' }
                 });
-            }
-            else if (upgraderS3.length < 1) {
-                s3.spawnCreep([ 
-                     CARRY, CARRY, CARRY, CARRY, MOVE, MOVE, MOVE, MOVE,
-                    WORK, WORK, WORK, WORK, WORK, CARRY, CARRY, CARRY, CARRY, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE
-                ],
-                    'upgrader' + Game.time, { memory: { role: 'upgrader', targetRoom: 'W27S27', linkId: '6a32bfa22a5f581a771e6b7b' } });
-            }
-
-            else if (builders3.length < 0) {
-                s3.spawnCreep([WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY,
-                    MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE], 'builder_S3' + Game.time, { memory: { role: 'builder', targetRoom: 'W28S26' } });
-            }
-
-
-
-            else if (remoteMiners3_1.length < 0) {
-                s3.spawnCreep([WORK, WORK, WORK, WORK, WORK, CARRY, MOVE, MOVE, MOVE, MOVE, MOVE], 'RMiner3W28S26_' + Game.time, {
-                    memory: { role: 'remoteMiner', targetRoom: 'W28S26', sourceId: '55db3132efa8e3fe66e0488a' }
-                });
-            }
-            else if (remoteMiners3_2.length < 0) {
-                s3.spawnCreep([WORK, WORK, WORK, WORK, WORK, CARRY, MOVE, MOVE, MOVE, MOVE, MOVE], 'RMiner3W28S26_' + Game.time, {
-                    memory: { role: 'remoteMiner', targetRoom: 'W28S26', sourceId: '55db3132efa8e3fe66e0488c' }
-                });
-            }
-            else if (defenderS3_1.length < 0) {
-                s3.spawnCreep([ATTACK, ATTACK, ATTACK, ATTACK, ATTACK, ATTACK,ATTACK, ATTACK, ATTACK, ATTACK, ATTACK, ATTACK,
-                    ATTACK, ATTACK, ATTACK, ATTACK, ATTACK, ATTACK,ATTACK, ATTACK, ATTACK, ATTACK, ATTACK, ATTACK,
-                     ATTACK, ATTACK, ATTACK, ATTACK,
-                    MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE,MOVE,
-                     MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE,MOVE,MOVE,
-                    HEAL, HEAL], 'DEFW27S28_1_' + Game.time, {
-                    memory: { role: 'defender', targetRoom: 'W28S26' }
-                });
-            }
-
-            // else if (reservers3_1.length < 1 && (!Memory.lastReserverSpawn || Game.time - Memory.lastReserverSpawn >= 2000)) {
-            //     s3.spawnCreep([CLAIM, CLAIM, CLAIM, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE], 
-            //         'ReserverS3_' + Game.time, {
+            } 
+            // else if (remoteBuilderS1.length <0) {
+            //     s3.spawnCreep([WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK,
+            //         WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK,
+            //         CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY,
+            //         CARRY, CARRY, CARRY,
+            //         MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE,
+            //         MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE], 'RemoteBuilder_' + Game.time, {
             //         memory: {
-            //             role: 'reserver',
-            //             targetRoom: 'W24S29',
+            //             role: 'remoteBuilder',
+            //             targetRoom: "W29S26",
+            //             homeRoom: 'W29S28', // Твоя основна кімната
+            //             building: false
             //         }
             //     });
             // }
-            else if (defenderS3_2.length < 0) {
-                 s3.spawnCreep([
-                    TOUGH,TOUGH,TOUGH,TOUGH,TOUGH,TOUGH,TOUGH,TOUGH,TOUGH,TOUGH,TOUGH,
-                    TOUGH,TOUGH,TOUGH,TOUGH,TOUGH,TOUGH,TOUGH,TOUGH,
-                    ATTACK,
-                    MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE,MOVE,
-                    MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE,MOVE,
-                    HEAL, HEAL,HEAL, HEAL, HEAL, HEAL,HEAL, HEAL, HEAL,HEAL], 'BigBen_' + Game.time, {
-                    memory: { role: 'sicario', targetRoom: 'W24S29' }
-                });
-                           }
-            // else if(upgraderS3.length <0) {
-            //     s3.spawnCreep([WORK,WORK,WORK,WORK,WORK,WORK, CARRY,CARRY,CARRY,CARRY,MOVE,MOVE,MOVE,MOVE,
-            //         WORK,WORK,WORK,WORK,WORK,WORK, CARRY,CARRY,CARRY,CARRY,MOVE,MOVE,MOVE,MOVE ],
-            //          'upgrader' + Game.time, {memory: {role: 'upgrader', targetRoom: 'W27S27',linkId: '6a0c13df9e9faf0e9c1182c3'}});
-            // } 
-
-
         }
 
         // --- СПАВНЕР 4 
@@ -709,7 +728,7 @@ module.exports = function(counts) {
                     memory: { role: 'remoteMiner', targetRoom: "W29S27", sourceId: '55db3116efa8e3fe66e047c6' }
                 });
             }
-            else if (remoteMinerHauler4_1.length < 1) {
+            else if (remoteMinerHauler4_1.length < 0) {
                 s4.spawnCreep([WORK, WORK, WORK, WORK,WORK, WORK,WORK, WORK, CARRY, CARRY, CARRY, CARRY, MOVE, MOVE, MOVE, MOVE, CARRY, CARRY, CARRY, CARRY, MOVE, MOVE, MOVE, MOVE, CARRY, CARRY, CARRY, CARRY, MOVE, MOVE, MOVE, MOVE, CARRY, CARRY, CARRY, CARRY, MOVE, MOVE, MOVE, MOVE], 'RMH_' + Game.time, {
                     memory: {
                         role: 'remoteMinerHauler',
@@ -740,11 +759,11 @@ module.exports = function(counts) {
                 });
 
             }
-            else if (remoteMiners4_4.length < 1) {
-                s4.spawnCreep([WORK, WORK, WORK, WORK, WORK, CARRY, MOVE, MOVE, MOVE, MOVE, MOVE], 'RMiner4W29S26_' + Game.time, {
-                    memory: { role: 'remoteMiner', targetRoom: 'W29S26', sourceId: '55db3115efa8e3fe66e047c1' }
-                });
-            }
+            // else if (remoteMiners4_4.length < 0) {
+            //     s4.spawnCreep([WORK, WORK, WORK, WORK, WORK, CARRY, MOVE, MOVE, MOVE, MOVE, MOVE], 'RMiner4W29S26_' + Game.time, {
+            //         memory: { role: 'remoteMiner', targetRoom: 'W29S26', sourceId: '55db3115efa8e3fe66e047c1' }
+            //     });
+            // }
             else if (upgraderS4.length < 1) {
                 s4.spawnCreep([WORK, WORK, WORK, WORK,WORK, WORK, WORK, 
                     CARRY, CARRY, CARRY, CARRY, CARRY,CARRY, CARRY, CARRY,
@@ -1191,6 +1210,81 @@ module.exports = function(counts) {
             }
         
         }
+         let s6_2 = Game.spawns['Spawn6_2'];
+        if (s6_2 && !s6_2.spawning) { 
+            
+               
+
+            if (remoteMiners6_1.length < 0) {
+                s6_2.spawnCreep([WORK, WORK, WORK, WORK, WORK, CARRY, MOVE, MOVE, MOVE, MOVE, MOVE], 'RMiner1W27S27_' + Game.time, {
+                    memory: { role: 'remoteMiner', targetRoom: 'W27S27', sourceId: '55db3154efa8e3fe66e04950' }
+                });
+            }
+            else if (remoteMiners6_2.length < 0) {
+                s6_2.spawnCreep([WORK, WORK, WORK, WORK, WORK, CARRY, MOVE, MOVE, MOVE, MOVE, MOVE], 'RMiner2W27S27_' + Game.time, {
+                    memory: { role: 'remoteMiner', targetRoom: 'W27S27', sourceId: '55db3154efa8e3fe66e04951' }
+                });
+            }
+            else if (remoteHaulers6_1.length < 0) {
+                s6_2.spawnCreep([CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY,
+                    MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, HEAL], 'R_HaulerW27S27' + Game.time, {
+                    memory: {
+                        role: 'remoteHauler',
+                        homeRoom: 'W27S28',
+                        deliveryId: '6ace8e4ca205011aad8d674e',
+                        targetRoom: 'W27S27', //  віддалена кімната для пошуку
+                        containerIds: [
+                            '6a0c13df9e9faf0e9c1182c3', // Контейнер 1
+                            '6a0c141ed82ca630fd6d38ec', // Контейнер 2
+                        ],
+                        delivering: false
+                    }
+                });
+            }
+            else if (defenderS6_1.length < 0) {
+                s6_2.spawnCreep([TOUGH, TOUGH, TOUGH, TOUGH, TOUGH,
+                    WORK, WORK, WORK, WORK,
+                    CARRY, CARRY, CARRY, CARRY,
+                    MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE,
+                    MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE, MOVE,
+                    RANGED_ATTACK, RANGED_ATTACK, RANGED_ATTACK,
+                    ATTACK, ATTACK, ATTACK, ATTACK, ATTACK,
+                    HEAL, HEAL], 'DEFW27S27_1_' + Game.time, {
+                    memory: {
+                        role: 'defender',
+                        targetRoom: 'W27S27'
+                    }
+                });
+            }
+            else if (Sherpa7.length < 0) {
+                s6_2.spawnCreep([ CARRY, CARRY, CARRY, CARRY,CARRY,CARRY, CARRY, CARRY, CARRY,CARRY,CARRY, CARRY, CARRY, CARRY,CARRY,
+                     MOVE, MOVE, MOVE, MOVE,MOVE, MOVE, MOVE, MOVE, MOVE,MOVE, MOVE, MOVE, MOVE, MOVE,MOVE, MOVE, MOVE, MOVE, MOVE,
+                   
+                ],
+                    'sherpa7' + Game.time, { 
+             memory: { role: 'sherpa',
+                        targetRoom: 'W27S28',               // Звідки забирати
+                        targetId: '', // ID контейнера/термінала-джерела
+                        homeRoom: 'W28S28',               // Куди нести
+                        deliveryId: '66ae717b3bacde3adbd104e5f', // ID цільового об'єкта (наприклад, Сховище)
+                        // resourceType: RESOURCE_LEMERGIUM 
+                        } 
+                });
+
+             }
+            // else if (reservers6_1.length < 1&& (!Memory.lastReserverSpawn || Game.time - Memory.lastReserverSpawn >= 2000)) {
+            //     s6_2.spawnCreep([CLAIM, CLAIM, MOVE, MOVE, MOVE], 'ReserverW27S27_' + Game.time, {
+            //         memory: {
+            //             role: 'reserver',
+            //             targetRoom: 'W27S27',
+            //         }
+            //     });
+            // }
+           
+           
+           
+        }
+        
 
         // --- СПАВНЕР 7
         let s7 = Game.spawns['Spawn7'];
@@ -1241,12 +1335,12 @@ module.exports = function(counts) {
                 let units = Math.floor(energy / 350);
                 
                 // 3. Обмеження гри: максимум 50 деталей на кріпа (16 блоків * 3 = 48 деталей)
-                if (units > 5) units = 5;
+                if (units > 1) units = 1;
 
                 let body = [];
 
                 // Якщо енергії менше 150, але є хоча б 100 — створюємо мінімального кріпа [CARRY, MOVE]
-                if (units < 3 && energy >= 1050) {
+                if (units < 1 && energy >= 1050) {
                     body = [WORK, CARRY, MOVE];
                 } else if (units >= 1) {
                     for (let i = 0; i < units; i++) body.push(WORK);
@@ -1371,22 +1465,7 @@ module.exports = function(counts) {
                     }
                 });
             }
-            else if (Sherpa7.length < 1) {
-                s7_1.spawnCreep([ CARRY, CARRY, CARRY, CARRY,CARRY,CARRY, CARRY, CARRY, CARRY,CARRY,CARRY, CARRY, CARRY, CARRY,CARRY,
-                     MOVE, MOVE, MOVE, MOVE,MOVE, MOVE, MOVE, MOVE, MOVE,MOVE, MOVE, MOVE, MOVE, MOVE,MOVE, MOVE, MOVE, MOVE, MOVE,
-                   
-                ],
-                    'sherpa7' + Game.time, { 
-             memory: { role: 'sherpa',
-                        targetRoom: 'W28S26',               // Звідки забирати
-                        targetId: '6a6f6bfd3b087e367770b181', // ID контейнера/термінала-джерела
-                        homeRoom: 'W29S26',               // Куди нести
-                        deliveryId: '6ace318f68355966ad919cf0', // ID цільового об'єкта (наприклад, Сховище)
-                        // resourceType: RESOURCE_LEMERGIUM 
-                        } 
-                });
-
-             }
+            
             // // else if(reservers5_1.length < 1) {
             // //     s5.spawnCreep([CLAIM,CLAIM,MOVE, MOVE, MOVE, MOVE, MOVE, MOVE], 'ReserverW29S29_'+ Game.time, {
             // //     memory: {
@@ -1632,7 +1711,7 @@ module.exports = function(counts) {
                     memory: { role: 'remoteMiner', targetRoom: 'W23S29', sourceId: '55db31c9efa8e3fe66e04d90' }
                 });
             }
-            else if (LinkerStorage9.length < 1&& (!Memory.lastReserverSpawn || Game.time - Memory.lastReserverSpawn >= 1300)) {
+            else if (LinkerStorage9.length < 1) {
                 s9.spawnCreep([CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, CARRY, MOVE, MOVE, MOVE], 'linkStorage9'+ Game.time, {
                     memory: {
                         role: 'linkerStorage',
