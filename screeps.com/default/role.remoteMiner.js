@@ -3,24 +3,32 @@ var roleRemoteMiner = {
         // =========================================================================
         // 0. ЗАХИСТ ВІД ЗАСТРЯГАННЯ (Anti-Stuck)
         // =========================================================================
-        if (creep.memory._lastX === creep.pos.x && creep.memory._lastY === creep.pos.y) {
-            creep.memory._stuckTicks = (creep.memory._stuckTicks || 0) + 1;
-            if (creep.memory._stuckTicks >= 2) {
-                // Видаляємо закешований шлях, щоб кріп проклав новий вхід/обхід
-                delete creep.memory._move; 
-                creep.memory._stuckTicks = 0;
+       if (!creep.memory._lastPos) {
+            creep.memory._lastPos = { x: creep.pos.x, y: creep.pos.y, room: creep.room.name };
+            creep.memory._stuckCount = 0;
+        }
+
+        let isSamePos = (creep.pos.x === creep.memory._lastPos.x && 
+                         creep.pos.y === creep.memory._lastPos.y && 
+                         creep.room.name === creep.memory._lastPos.room);
+
+        // Якщо кріп намагався кудись йти, але залишився на тій самій клітинці (і не виконує дію збирання/передачі у цей момент)
+        if (isSamePos && creep.fatigue === 0 && !creep.spawning) {
+            creep.memory._stuckCount++;
+            if (creep.memory._stuckCount >= 5) { // Реагуємо миттєво вже на 1 тік простою
+                delete creep.memory._move; // Скидаємо закешований шлях moveTo
+                creep.memory._stuckCount = 0;
             }
         } else {
-            creep.memory._stuckTicks = 0;
-            creep.memory._lastX = creep.pos.x;
-            creep.memory._lastY = creep.pos.y;
+            creep.memory._stuckCount = 0;
+            creep.memory._lastPos = { x: creep.pos.x, y: creep.pos.y, room: creep.room.name };
         }
 
         // 1. Перехід між кімнатами
-        if (creep.room.name !== creep.memory.targetRoom) {
+       if (creep.room.name !== creep.memory.targetRoom) {
             let targetPos = new RoomPosition(25, 25, creep.memory.targetRoom);
-            // Зменшено reusePath до 15 для швидшої реакції при блокуванні на кордонах
-            creep.moveTo(targetPos, { reusePath: 15, range: 20, ignoreCreeps: true });
+            // Зменшуємо reusePath до 2, щоб шлях перераховувався майже щомиті при зіткненні з іншими кріпами
+            creep.moveTo(targetPos, { reusePath: 50, range: 20, ignoreCreeps: false });
             return; 
         }
 

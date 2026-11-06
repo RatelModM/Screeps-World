@@ -31,11 +31,18 @@ const roleSherpa = {
                 }
             }
         } 
-        // --- Фаза 2: Доставка (заповнений) ---
+       // --- Фаза 2: Доставка (заповнений) ---
         else {
             // Перехід у домашню кімнату, якщо кріп не там
             if (creep.room.name !== creep.memory.homeRoom) {
-                creep.moveTo(new RoomPosition(25, 25, creep.memory.homeRoom), { reusePath: 50 });
+                // Використовуємо значно менший reusePath або стандартний шлях без жорсткої точки 25,25
+                let exitDir = creep.room.findExitTo(creep.memory.homeRoom);
+                let exit = creep.pos.findClosestByPath(exitDir);
+                if (exit) {
+                    creep.moveTo(exit, { visualizePathStyle: { stroke: '#ffaa00' } });
+                } else {
+                    creep.moveTo(new RoomPosition(25, 25, creep.memory.homeRoom), { reusePath: 0 });
+                }
                 return;
             }
 

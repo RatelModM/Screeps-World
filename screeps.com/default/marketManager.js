@@ -29,12 +29,12 @@ var marketManager = {
         // Мінімальні ціни продажу (Запобіжник: ціна SELL-ордера ніколи не впаде нижче цих значень)
         MIN_PRICES: {
             [RESOURCE_POWER]: 400,
-            [RESOURCE_BATTERY]: 400,
+            [RESOURCE_BATTERY]: 500,
             // [RESOURCE_OXIDANT]: 2200.5,
-            [RESOURCE_HYDROGEN]: 500.05,
+            [RESOURCE_HYDROGEN]: 600.05,
             // [RESOURCE_KEANIUM_BAR]: 700,
             [RESOURCE_KEANIUM]: 100,
-            [RESOURCE_OXYGEN]: 500,
+            [RESOURCE_OXYGEN]: 600,
             
             // Захист дефіцитних ресурсів (ціна продажу обов'язково вища за ціну закупівлі)
             [RESOURCE_LEMERGIUM]: 960,       
@@ -53,13 +53,13 @@ var marketManager = {
             },
             [RESOURCE_CATALYST]: {
                 maxAmount: 20000,     // Нам потрібно .... для фабрики
-                maxPrice: 800,        // Купуємо не дорожче ніж ...
+                maxPrice: 600,        // Купуємо не дорожче ніж ...
                 TRADE_AMOUNT: 10000,
                 sellThreshold: 9500  // Продаємо лише якщо накопичилось більше... (захист від зациклення)
             },
              [RESOURCE_POWER]: {
                 maxAmount: 10000,     // Нам потрібно .... для фабрики
-                maxPrice: 180,        // Купуємо не дорожче ніж ...
+                maxPrice: 120,        // Купуємо не дорожче ніж ...
                 TRADE_AMOUNT: 8000,
                 // sellThreshold: 30000  // Продаємо лише якщо накопичилось більше... (захист від зациклення)
             },

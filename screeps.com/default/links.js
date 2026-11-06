@@ -42,7 +42,8 @@ module.exports = function() {
 
     // === SPAWN 6 ===
     const targetS6 = '6a420a4ae4e7cf835ecb98e2';
-    processLink('6a422d0e7d65b3c30e6484e2', targetS6);
+    const targetS6_1 = '6ae85db53a2e61bdd6f21012';
+    processLink('6a422d0e7d65b3c30e6484e2', targetS6,400);
     processLink('6a47d126c02cb4f8836f60fe', targetS6);
     processLink('6ace8e4ca205011aad8d674e', targetS6);
 
@@ -63,5 +64,10 @@ module.exports = function() {
     const targetS9 = '6ab410e400d0166ee859332b';
     processLink('6ab41db062bc762460a4d693', targetS9);
     // processLink('6a9f16c431ea6e1bf8fa347f', targetS8);
+
+    // === SPAWN 10 ===
+    const targetS10 = '6aea478dd7372d6b37c74b69';
+    processLink('6aec43e64a7cee171a6fb8c4', targetS10);
+    processLink('6aea59e54aa2c314f6be2b69', targetS10);
     
 };

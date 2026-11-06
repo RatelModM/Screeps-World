@@ -2,21 +2,21 @@ module.exports = function() {
     // Ініціалізуємо всі масиви порожніми
     const counts = {
         harvesters: [], harvesters2: [], harvesters3: [], harvesters4: [], harvesters5: [], harvesters6: [],harvesters7: [],harvesters9: [],
-        upgraderS1: [], upgraderS2: [], upgraderS3: [], upgraderS4: [], upgraderS5: [], upgraderS6: [],upgraderS7: [],upgraderS8: [],upgraderS9: [],
+        upgraderS1: [], upgraderS2: [], upgraderS3: [], upgraderS4: [], upgraderS5: [], upgraderS6: [],upgraderS7: [],upgraderS8: [],upgraderS9: [],upgraderS10: [],
         builders: [], builders2: [], builders3: [], builders4: [],
         defenderS1_1: [], defenderS2_1: [], defenderS2_2: [], defenderS3_1: [], defenderS3_2: [], defenderS4_1: [], defenderS5_1: [], defenderS6_1: [], defenderS7_1: [], 
         miner: [], minersOnSource: [],
-        minerS2_1: [], minerS2_2: [], minerS3_1: [], minerS3_2: [], minerS5_1: [], minerS5_2: [], minerS6_1: [], minerS6_2: [], minerS7_1: [], minerS7_2: [],minerS8_1: [], minerS8_2: [],minerS9_1: [], minerS9_2: [],
-        haulerS1: [], haulerS2: [], haulerS3: [], haulerS4: [], haulerS5: [], haulerS6: [],haulerS7: [],haulerS8: [],haulerS9: [],
+        minerS2_1: [], minerS2_2: [], minerS3_1: [], minerS3_2: [], minerS5_1: [], minerS5_2: [], minerS6_1: [], minerS6_2: [], minerS7_1: [], minerS7_2: [],minerS8_1: [], minerS8_2: [],minerS9_1: [], minerS9_2: [],minerS10_1: [], minerS10_2: [],
+        haulerS1: [], haulerS2: [], haulerS3: [], haulerS4: [], haulerS5: [], haulerS6: [],haulerS7: [],haulerS8: [],haulerS9: [],haulerS10: [],
         remoteBuilderS1: [], remoteBuilderS2: [],
         reservers1_1: [], reservers2_1: [], reservers2_2: [], reservers3_1: [], reservers4_1: [],reservers4_2: [], reservers5_1: [],reservers6_1: [],
         Sherpa3 : [],  Sherpa7 : [], 
         remoteMiners1_1: [], remoteMiners1_2: [], remoteMiners2_1: [], remoteMiners2_2: [], remoteMiners2_3: [], remoteMiners2_4: [],
         remoteMiners3_1: [], remoteMiners3_2: [], remoteMiners4_3: [], remoteMiners4_4: [], remoteMiners4_1: [], remoteMiners4_2: [], remoteMiners5_1: [],remoteMiners6_1: [],remoteMiners6_2: [],
         remoteMinerHauler2_1: [], remoteMinerHauler3_1: [], remoteMinerHauler4_1: [], remoteMinerHauler4_2: [],remoteMinerHauler6: [],remoteMinerHauler9: [],
-        MineralMiner_1: [], MineralMiner_2: [], MineralMiner_3: [], MineralMiner_4: [], MineralMiner_5: [], MineralMiner_6: [],MineralMiner_7: [],MineralMiner_8: [],MineralMiner_9: [],
+        MineralMiner_1: [], MineralMiner_2: [], MineralMiner_3: [], MineralMiner_4: [], MineralMiner_5: [], MineralMiner_6: [],MineralMiner_7: [],MineralMiner_8: [],MineralMiner_9: [],MineralMiner_10: [],
         remoteHaulers1_1: [], remoteHaulers2_1: [], remoteHaulers2_2: [], remoteHaulers3_1: [], remoteHaulers4_1: [], remoteHaulers5_1: [], remoteHaulers6_1: [],remoteHaulers7: [],
-        LinkerStorage1: [], LinkerStorage2: [], LinkerStorage3: [], LinkerStorage4: [], LinkerStorage5: [], LinkerStorage6: [], LinkerStorage7: [],LinkerStorage8: [],LinkerStorage9: [],
+        LinkerStorage1: [], LinkerStorage2: [], LinkerStorage3: [], LinkerStorage4: [], LinkerStorage5: [], LinkerStorage6: [], LinkerStorage7: [],LinkerStorage8: [],LinkerStorage9: [],LinkerStorage9: [],LinkerStorage10: [],
         Claimer: [],
         towers: []
     };
@@ -36,6 +36,7 @@ module.exports = function() {
                 else if (mem.targetRoom === "W27S28") counts.harvesters6.push(creep);
                 else if (mem.targetRoom === "W28S26") counts.harvesters7.push(creep);
                 else if (mem.targetRoom === "W23S29") counts.harvesters9.push(creep);
+                else if (mem.targetRoom === "W28S28") counts.harvesters10.push(creep)
                 break;
 
             case 'upgrader':
@@ -49,6 +50,7 @@ module.exports = function() {
                 else if (mem.targetRoom === "W28S27" && (creep.spawning || creep.ticksToLive > 80)) { counts.upgraderS8.push(creep);}
                 // else if (mem.targetRoom === "W23S29") counts.upgraderS9.push(creep);
                 else if (mem.targetRoom === "W23S29" && (creep.spawning || creep.ticksToLive > 150)) {counts.upgraderS9.push(creep);}
+                else if (mem.targetRoom === "W28S28" && (creep.spawning || creep.ticksToLive > 150)) {counts.upgraderS10.push(creep);}
                 break;
 
             case 'builder':
@@ -98,6 +100,8 @@ module.exports = function() {
                 else if (mem.sourceId === '55db3133efa8e3fe66e0488e'&& (creep.spawning || creep.ticksToLive > 50)) {  counts.minerS8_2.push(creep);}
                 else if (mem.sourceId === '55db31c9efa8e3fe66e04d8e'&& (creep.spawning || creep.ticksToLive > 50)) {  counts.minerS9_1.push(creep);}
                 else if (mem.sourceId === '55db31c9efa8e3fe66e04d90'&& (creep.spawning || creep.ticksToLive > 50)) {  counts.minerS9_2.push(creep);}
+                else if (mem.sourceId === '55db3133efa8e3fe66e04892'&& (creep.spawning || creep.ticksToLive > 50)) {  counts.minerS10_1.push(creep);}
+                else if (mem.sourceId === '55db3133efa8e3fe66e04894'&& (creep.spawning || creep.ticksToLive > 50)) {  counts.minerS10_2.push(creep);}
                 
                 // Група remoteMiners
                 if (mem.sourceId === '55db3133efa8e3fe66e04894') counts.remoteMiners1_1.push(creep);
@@ -127,6 +131,7 @@ module.exports = function() {
                 else if (mem.targetRoom === "W28S26"&& (creep.spawning || creep.ticksToLive > 153)) { counts.haulerS7.push(creep);}
                 else if (mem.targetRoom === "W28S27"&& (creep.spawning || creep.ticksToLive > 153)) { counts.haulerS8.push(creep);}
                 else if (mem.targetRoom === "W23S29"&& (creep.spawning || creep.ticksToLive > 153)) { counts.haulerS9.push(creep);}
+                else if (mem.targetRoom === "W28S28"&& (creep.spawning || creep.ticksToLive > 153)) { counts.haulerS10.push(creep);}
                 break;
 
             case 'remoteBuilder':
@@ -147,7 +152,7 @@ module.exports = function() {
 
             case 'sherpa':
                 if (mem.homeRoom === "W29S28") counts.Sherpa3.push(creep);
-                else if (mem.homeRoom === "W27S28"&& (creep.spawning || creep.ticksToLive > 75)) { counts.Sherpa7.push(creep);}
+                else if (mem.homeRoom === "W28S28"&& (creep.spawning || creep.ticksToLive > 75)) { counts.Sherpa7.push(creep);}
                 
                 
                 break;
@@ -172,6 +177,7 @@ module.exports = function() {
                 else if (mem.targetRoom === 'W28S26'&& (creep.spawning || creep.ticksToLive > 70)) { counts.MineralMiner_7.push(creep);}
                 else if (mem.targetRoom === 'W28S27'&& (creep.spawning || creep.ticksToLive > 70)) { counts.MineralMiner_8.push(creep);}
                 else if (mem.targetRoom === 'W23S29'&& (creep.spawning || creep.ticksToLive > 70)) { counts.MineralMiner_9.push(creep);}
+                else if (mem.targetRoom === 'W28S28'&& (creep.spawning || creep.ticksToLive > 70)) { counts.MineralMiner_10.push(creep);}
                 break;
 
             case 'remoteHauler':
@@ -195,6 +201,7 @@ module.exports = function() {
                 else if (mem.linkId === '6a6efc3a6ada3760776043e3'&& (creep.spawning || creep.ticksToLive > 45)) {counts.LinkerStorage7.push(creep);}
                 else if (mem.linkId === '6a954b8348a56f1bb906a194'&& (creep.spawning || creep.ticksToLive > 45)) {counts.LinkerStorage8.push(creep);}
                 else if (mem.linkId === '6ab410e400d0166ee859332b' && (creep.spawning || creep.ticksToLive > 45)) {counts.LinkerStorage9.push(creep);}
+                else if (mem.linkId === '6aea478dd7372d6b37c74b69' && (creep.spawning || creep.ticksToLive > 45)) {counts.LinkerStorage10.push(creep);}
                 break;
 
             case 'claimer':

@@ -109,7 +109,7 @@ var roleHauler = {
                     let storageEnergy = storage ? storage.store[RESOURCE_ENERGY] : 0;
                     let terminalEnergy = terminal ? terminal.store[RESOURCE_ENERGY] : 0;
 
-                    if (storageEnergy >= 10000) {
+                    if (storageEnergy >= 50000) {
                         targetSource = storage;
                     } else if (terminalEnergy > 0) {
                         targetSource = terminal;
@@ -150,7 +150,7 @@ var roleHauler = {
             // ДІЯ
             if (targetSource) {
                 if (creep.withdraw(targetSource, resourceToWithdraw) == ERR_NOT_IN_RANGE) {
-                    creep.moveTo(targetSource, {reusePath: 10, visualizePathStyle: {stroke: '#ffaa00'}});
+                    creep.moveTo(targetSource, {reusePath: 20, visualizePathStyle: {stroke: '#ffaa00'}});
                 }
             } else if (creep.store.getUsedCapacity() > 0) {
                 creep.memory.delivering = true;

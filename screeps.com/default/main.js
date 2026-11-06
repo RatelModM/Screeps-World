@@ -91,8 +91,8 @@ module.exports.loop = function () {
 
             // === ЛОГІКА ВЕЖ ===
 
-        // 1. Перевіряємо ремонт лише кожні 5 тіків (економить ~80% CPU)
-        const shouldRepair = (Game.time %  2 === 0);
+        // 1. Перевіряємо ремонт лише кожні тіків (екоCPU)
+        const shouldRepair = (Game.time %  4 === 0);
 
         // 2. Групуємо вежі за кімнатами
         let towersByRoom = {};
@@ -101,7 +101,7 @@ module.exports.loop = function () {
             towersByRoom[tower.room.name].push(tower);
         }
 
-        // 3. Обробляємо кожну кімнату окремо (1 пошук на всю кімнату!)
+        // 3. Обробляємо кожну кімнату окремо (1 пошук на кімнату!)
         for (let roomName in towersByRoom) {
             let roomTowers = towersByRoom[roomName];
             let room = Game.rooms[roomName];
@@ -129,7 +129,7 @@ module.exports.loop = function () {
                 // Шукаємо пошкоджені дороги/контейнери
                 urgentRepair = room.find(FIND_STRUCTURES, {
                     filter: (s) => (s.structureType === STRUCTURE_ROAD || s.structureType === STRUCTURE_CONTAINER) &&
-                                s.hits < s.hitsMax * 0.7
+                                s.hits < s.hitsMax * 0.9
                 })[0];
 
                 // Якщо доріг немає — шукаємо стіни/рампарти
