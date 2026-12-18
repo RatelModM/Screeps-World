@@ -70,54 +70,40 @@ var roleLinkerStorage = {
                         }
                     }
                 }
-                    // Б. Якщо несемо МІНЕРАЛИ або СТИСНУТІ БАРИ
-                    else {
-                        let factoryTarget = limits.get(STRUCTURE_FACTORY, resourceType).target;
+                   // Б. Якщо несемо МІНЕРАЛИ або СТИСНУТІ БАРИ
+                else {
+                    // Порядок = пріоритет. level: 'target' | 'max' | 'full' (storage до повного)
+                    const priority = [
+                        [terminal, 'target' ],
+                        [factory,  'target'],
+                        [storage,  'target'],
+                        [factory,  'max'],
+                        [terminal, 'max'],
+                        // [storage,  'max'],
+                        [storage,  'full']
                         
-                        // 1. Якщо фабриці ПОТРІБЕН цей ресурс і рівень нижчий за TARGET
-                        if (factory && factoryTarget > 0 && factory.store[resourceType] < factoryTarget) {
-                            if (creep.transfer(factory, resourceType) == ERR_NOT_IN_RANGE) {
-                                creep.moveTo(factory, {visualizePathStyle: {stroke: '#00ff00'}});
-                            }
-                            return;
-                        }
-                        
-                        // 2. Наповнюємо Термінал до TARGET
-                        let terminalTarget = limits.get(STRUCTURE_TERMINAL, resourceType).target;
-                        let currentInTerminal = terminal ? (terminal.store[resourceType] || 0) : 0;
+                    ];
 
-                        if (terminal && currentInTerminal < terminalTarget) {
-                            if (creep.transfer(terminal, resourceType) == ERR_NOT_IN_RANGE) {
-                                creep.moveTo(terminal, {visualizePathStyle: {stroke: '#ff00ff'}});
-                            }
-                        } 
-                        // 3. Скидаємо в Термінал або Сховище з перевіркою заповненості
-                        else {
-                            let terminalMax = limits.get(STRUCTURE_TERMINAL, resourceType).max || 0;
-                            let currentInTerm = terminal ? (terminal.store[resourceType] || 0) : 0;
+                    for (const [structure, level, color] of priority) {
+                        if (!structure) continue;
+                        if (structure.store.getFreeCapacity(resourceType) <= 0) continue; // фізично повна
 
-                            // Пробуємо в термінал, якщо там є місце і ліміт дозволяє
-                            if (terminal && currentInTerm < terminalMax && terminal.store.getFreeCapacity() > 0) {
-                                let res = creep.transfer(terminal, resourceType);
-                                if (res == ERR_NOT_IN_RANGE) {
-                                    creep.moveTo(terminal, {visualizePathStyle: {stroke: '#ff0000'}});
-                                } else if (res == ERR_FULL || res == ERR_INVALID_TARGET) {
-                                    // Якщо термінал заповнився по дорозі - нічого не робимо, щоб не зациклюватись
-                                    return;
-                                }
-                            } 
-                            else {
-                                // Якщо термінал заповнений, пробуємо сховище
-                                let res = creep.transfer(storage, resourceType);
-                                if (res == ERR_NOT_IN_RANGE) {
-                                    creep.moveTo(storage, {visualizePathStyle: {stroke: '#ffffff'}});
-                                } else if (res == ERR_FULL || res == ERR_INVALID_TARGET) {
-                                    // Якщо сховище теж повне - скидаємо на підлогу (або просто зупиняємось, щоб не ламати loop)
-                                    creep.drop(resourceType);
-                                }
-                            }
+                        if (level !== 'full') {
+                            const limit = limits.get(structure.structureType, resourceType)[level];
+                            // 0 = не потрібен, Infinity = ресурсу немає в списку -> не чіпаємо
+                            if (limit <= 0 || limit === Infinity) continue;
+                            if ((structure.store[resourceType] || 0) >= limit) continue;
                         }
+
+                        if (creep.transfer(structure, resourceType) === ERR_NOT_IN_RANGE) {
+                            creep.moveTo(structure );
+                        }
+                        return;
                     }
+
+                    // Усе заповнено -> скидаємо на землю
+                    creep.drop(resourceType);
+                }
                     return; 
                 }
             }
@@ -202,7 +188,7 @@ var roleLinkerStorage = {
                     
                     if (amountToEvacuate > 0) {
                         if (creep.withdraw(storage, resourceType, amountToEvacuate) == ERR_NOT_IN_RANGE) {
-                            creep.moveTo(terminal, {visualizePathStyle: {stroke: '#ff0000'}});
+                            creep.moveTo(storage, {visualizePathStyle: {stroke: '#ff0000'}});
                         }
                         return;
                     }

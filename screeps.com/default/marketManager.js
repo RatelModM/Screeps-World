@@ -9,7 +9,7 @@ var marketManager = {
         SURPLUS_THRESHOLD: 9000,      // Загальний поріг для твоїх мінералів (якщо більше — продаємо)
         
         SELL_THRESHOLDS: {
-            [RESOURCE_BATTERY]: 5000,       // Батареї продаємо тільки якщо їх більше 30к
+            [RESOURCE_BATTERY]: 9500,       // Батареї продаємо тільки якщо їх більше 30к
             [RESOURCE_LEMERGIUM_BAR]: 5000,  // Бари продаємо, якщо накопичилось більше 6к
             [RESOURCE_KEANIUM_BAR]: 5000,
             [RESOURCE_OXIDANT]: 5000,
@@ -18,10 +18,10 @@ var marketManager = {
             // // Базові мінерали (наприклад, продаємо тільки надлишки вище 20к)
             [RESOURCE_HYDROGEN]: 9000,
             [RESOURCE_OXYGEN]: 9000,
-            // [RESOURCE_UTRIUM]: 20000,
+            [RESOURCE_UTRIUM]: 9000,
             // [RESOURCE_LEMERGIUM]: 25000,     // Захист: продаємо лише якщо вище 25к (для фабрики)
-            // [RESOURCE_KEANIUM]: 20000,
-            // [RESOURCE_ZYNTHIUM]: 20000,
+            // [RESOURCE_KEANIUM]: 5000,
+            [RESOURCE_ZYNTHIUM]: 9000,
             // [RESOURCE_CATALYST]: 19500,
             [RESOURCE_POWER] : 19500
             
@@ -29,13 +29,14 @@ var marketManager = {
         // Мінімальні ціни продажу (Запобіжник: ціна SELL-ордера ніколи не впаде нижче цих значень)
         MIN_PRICES: {
             [RESOURCE_POWER]: 400,
-            [RESOURCE_BATTERY]: 500,
+            [RESOURCE_BATTERY]: 900,
             // [RESOURCE_OXIDANT]: 2200.5,
             [RESOURCE_HYDROGEN]: 600.05,
+            [RESOURCE_UTRIUM]: 100,
             // [RESOURCE_KEANIUM_BAR]: 700,
             [RESOURCE_KEANIUM]: 100,
             [RESOURCE_OXYGEN]: 600,
-            
+            [RESOURCE_ZYNTHIUM]:98,
             // Захист дефіцитних ресурсів (ціна продажу обов'язково вища за ціну закупівлі)
             [RESOURCE_LEMERGIUM]: 960,       
             [RESOURCE_LEMERGIUM_BAR]: 3900,
@@ -46,20 +47,20 @@ var marketManager = {
         // НАЛАШТУВАННЯ ДЛЯ ЗАКУПІВЛІ (Миттєва скупка та пасивні BUY-ордери)
         BUY_CONFIG: {
             [RESOURCE_LEMERGIUM]: {
-                maxAmount: 20000,     // Нам потрібно .... для фабрики
-                maxPrice: 450,        // Купуємо не дорожче ніж ...
+                maxAmount: 19800,     // Нам потрібно .... для фабрики
+                maxPrice: 400,        // Купуємо не дорожче ніж ...
                 TRADE_AMOUNT: 10000,
                 sellThreshold: 9500  // Продаємо лише якщо накопичилось більше... (захист від зациклення)
             },
             [RESOURCE_CATALYST]: {
-                maxAmount: 20000,     // Нам потрібно .... для фабрики
+                maxAmount: 9800,     // Нам потрібно .... для фабрики
                 maxPrice: 600,        // Купуємо не дорожче ніж ...
                 TRADE_AMOUNT: 10000,
                 sellThreshold: 9500  // Продаємо лише якщо накопичилось більше... (захист від зациклення)
             },
              [RESOURCE_POWER]: {
-                maxAmount: 10000,     // Нам потрібно .... для фабрики
-                maxPrice: 120,        // Купуємо не дорожче ніж ...
+                maxAmount: 9500,     // Нам потрібно .... для фабрики
+                maxPrice: 200,        // Купуємо не дорожче ніж ...
                 TRADE_AMOUNT: 8000,
                 // sellThreshold: 30000  // Продаємо лише якщо накопичилось більше... (захист від зациклення)
             },
@@ -123,7 +124,7 @@ var marketManager = {
                 let targetRoom = Game.rooms[otherRoomName];
                 if (targetRoom.controller && targetRoom.controller.my && targetRoom.terminal && targetRoom.name !== room.name) {
                     // Якщо у сусідній кімнаті менше 8000 енергії
-                    if (targetRoom.terminal.store[RESOURCE_ENERGY] < 10000) {
+                    if (targetRoom.terminal.store[RESOURCE_ENERGY] < 40000) {
                         let result = room.terminal.send(RESOURCE_ENERGY, this.config.TRADE_AMOUNT, targetRoom.name, "Internal energy support");
                         if (result === OK) {
                             console.log(`[Market] 👍 УСПІХ: ${room.name} відправила ${this.config.TRADE_AMOUNT} ЕНЕРГІЇ в ${targetRoom.name}`);

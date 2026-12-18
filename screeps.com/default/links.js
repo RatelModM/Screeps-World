@@ -23,6 +23,8 @@ module.exports = function() {
     processLink('6a0c505ae7e8d2a68cdffb4c', targetS2);
     processLink('6a58ff9adb6eed661217b59c', targetS2);
     processLink('6a631a959fd25266357be3ec', targetS2);
+    processLink('6b128de5dda6a50fd6e5c069', targetS2);
+    processLink('6b1286624ad85ed5640fff60', targetS2);
 
     // === SPAWN 3 ===
     const targetS3 = '6ae7928f050b682c013cc7e4';
@@ -43,9 +45,10 @@ module.exports = function() {
     // === SPAWN 6 ===
     const targetS6 = '6a420a4ae4e7cf835ecb98e2';
     const targetS6_1 = '6ae85db53a2e61bdd6f21012';
-    processLink('6a422d0e7d65b3c30e6484e2', targetS6,400);
+    processLink('6a422d0e7d65b3c30e6484e2', targetS6);
     processLink('6a47d126c02cb4f8836f60fe', targetS6);
-    processLink('6ace8e4ca205011aad8d674e', targetS6);
+    processLink('6ace8e4ca205011aad8d674e', targetS6,100);
+    processLink('6b006de7771e8a79541d0d47', targetS6,100);
 
     // === SPAWN 7 ===
     const targetS7 = '6a6efc3a6ada3760776043e3';
@@ -69,5 +72,10 @@ module.exports = function() {
     const targetS10 = '6aea478dd7372d6b37c74b69';
     processLink('6aec43e64a7cee171a6fb8c4', targetS10);
     processLink('6aea59e54aa2c314f6be2b69', targetS10);
+
+    // === SPAWN 11 ===
+    const targetS11 = '6b22322caf851464c650f8f2';
+    processLink('6b22294ca86feba2c1566a84', targetS11);
+   
     
 };

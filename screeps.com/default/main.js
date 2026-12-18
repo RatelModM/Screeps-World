@@ -22,6 +22,7 @@ var roleLinkerStorage = require('role.linkerStorage');
 var roleClaimer = require('role.claimer');
 var roleMineralMiner = require('role.mineralMIner');
 const roleSicario = require('roleSicario');
+const roleOperator = require('role.operator');
 
 var industry = require('industry');
 var marketManager = require('marketManager');
@@ -29,6 +30,7 @@ var marketManager = require('marketManager');
 const manageSpawns = require('spawner');
 const getAllCounts = require('counts');
 const manageLinks = require('links');
+const { spawnPowerCreepInRoom } = require('powerCreepSpawn');
 
 // === 3. РЕЄСТРАЦІЯ МОДУЛІВ У ПРОФАЙЛЕРІ ===
 profiler.registerObject(roleUpgrader, 'roleUpgrader');
@@ -46,6 +48,7 @@ profiler.registerObject(roleRemoteHauler, 'roleRemoteHauler');
 profiler.registerObject(roleLinkerStorage, 'roleLinkerStorage');
 profiler.registerObject(roleClaimer, 'roleClaimer');
 profiler.registerObject(roleMineralMiner, 'roleMineralMiner');
+profiler.registerObject(roleOperator, 'roleOperator');
 
 profiler.registerObject(industry, 'industry');
 profiler.registerObject(marketManager, 'marketManager');
@@ -53,6 +56,30 @@ profiler.registerObject(marketManager, 'marketManager');
 profiler.registerFN(manageSpawns, 'manageSpawns');
 profiler.registerFN(getAllCounts, 'getAllCounts');
 profiler.registerFN(manageLinks, 'manageLinks');
+profiler.registerFN(spawnPowerCreepInRoom, 'spawnPowerCreepInRoom');
+
+// Допоміжний кешований пошук PowerSpawn (економить CPU при 18/20)
+function getCachedPowerSpawn(room) {
+    if (!room) return null;
+
+    if (room.memory.psId) {
+        const ps = Game.getObjectById(room.memory.psId);
+        if (ps && ps.structureType === STRUCTURE_POWER_SPAWN) {
+            return ps;
+        }
+        delete room.memory.psId;
+    }
+
+    const ps = room.find(FIND_MY_STRUCTURES, {
+        filter: s => s.structureType === STRUCTURE_POWER_SPAWN
+    })[0];
+
+    if (ps) {
+        room.memory.psId = ps.id;
+        return ps;
+    }
+    return null;
+}
 
 // === 4. ОСНОВНИЙ ЦИКЛ ===
 module.exports.loop = function () {
@@ -69,80 +96,52 @@ module.exports.loop = function () {
         // Отримання кількості кріпів та об'єктів
         const counts = getAllCounts();
         const {
-            harvesters, harvesters2, harvesters3, harvesters4, harvesters5, harvesters6,
-            upgraderS1, upgraderS2, upgraderS3, upgraderS4, upgraderS5, upgraderS6,
-            builders, builders2, builders3, builders4,
-            defenderS1_1, defenderS2_1, defenderS2_2, defenderS3_1, defenderS3_2, defenderS4_1, defenderS5_1,
-            miner, minersOnSource,
-            minerS2_1, minerS2_2, minerS3_1, minerS3_2, minerS5_1, minerS5_2, minerS6_1, minerS6_2,
             towers,
-            haulerS1, haulerS2, haulerS3, haulerS4, haulerS5, haulerS6,
-            remoteBuilderS1, remoteBuilderS2,
-            reservers1_1, reservers2_1, reservers2_2, reservers3_1, reservers4_1, reservers5_1,
-            Sherpa3, 
-            remoteMiners1_1, remoteMiners1_2, remoteMiners2_1, remoteMiners2_2, remoteMiners2_3, remoteMiners2_4,
-            remoteMiners3_1, remoteMiners3_2, remoteMiners4_3, remoteMiners4_4, remoteMiners4_1, remoteMiners4_2, remoteMiners5_1,
-            remoteMinerHauler2_1, remoteMinerHauler3_1, remoteMinerHauler4_1, remoteMinerHauler4_2,
-            MineralMiner_1, MineralMiner_2, MineralMiner_3, MineralMiner_4, MineralMiner_5, MineralMiner_6,
-            remoteHaulers1_1, remoteHaulers2_1, remoteHaulers2_2, remoteHaulers3_1, remoteHaulers4_1, remoteHaulers5_1, remoteHaulers6_1,
-            LinkerStorage1, LinkerStorage2, LinkerStorage3, LinkerStorage4, LinkerStorage5, LinkerStorage6,
-            Claimer
         } = counts;
 
-            // === ЛОГІКА ВЕЖ ===
+        // === ЛОГІКА ВЕЖ ===
+        const shouldRepair = (Game.time % 10 === 0);
 
-        // 1. Перевіряємо ремонт лише кожні тіків (екоCPU)
-        const shouldRepair = (Game.time %  4 === 0);
-
-        // 2. Групуємо вежі за кімнатами
         let towersByRoom = {};
         for (let tower of towers) {
             if (!towersByRoom[tower.room.name]) towersByRoom[tower.room.name] = [];
             towersByRoom[tower.room.name].push(tower);
         }
 
-        // 3. Обробляємо кожну кімнату окремо (1 пошук на кімнату!)
         for (let roomName in towersByRoom) {
             let roomTowers = towersByRoom[roomName];
             let room = Game.rooms[roomName];
             if (!room) continue;
 
-            // ПРІОРИТЕТ №1: Пошук ворогів (1 виклик find на кімнату)
             let hostiles = room.find(FIND_HOSTILE_CREEPS);
             let targetHostile = null;
             if (hostiles.length > 0) {
-                // Фокусуємося на цілі з HEAL, якщо немає — беремо першого ворога
                 targetHostile = hostiles.find(c => c.getActiveBodyparts(HEAL) > 0) || hostiles[0];
             }
 
-            // ПРІОРИТЕТ №2: Пошук поранених (тільки якщо немає ворогів)
             let injuredCreep = null;
             if (!targetHostile) {
                 injuredCreep = room.find(FIND_MY_CREEPS, { filter: c => c.hits < c.hitsMax })[0];
             }
 
-            // ПРІОРИТЕТ №3: Пошук ремонтних цілей (тільки якщо треба ремонтувати і немає бою)
             let urgentRepair = null;
             let defensiveRepair = null;
 
             if (!targetHostile && !injuredCreep && shouldRepair) {
-                // Шукаємо пошкоджені дороги/контейнери
                 urgentRepair = room.find(FIND_STRUCTURES, {
                     filter: (s) => (s.structureType === STRUCTURE_ROAD || s.structureType === STRUCTURE_CONTAINER) &&
-                                s.hits < s.hitsMax * 0.9
+                        s.hits < s.hitsMax * 0.9
                 })[0];
 
-                // Якщо доріг немає — шукаємо стіни/рампарти
                 if (!urgentRepair) {
-                defensiveRepair = room.find(FIND_STRUCTURES, {
-                    filter: (s) => s.structureType === STRUCTURE_RAMPART && s.hits < 1000000
-                })[0] || room.find(FIND_STRUCTURES, {
-                    filter: (s) => s.structureType === STRUCTURE_WALL && s.hits <950000
-                })[0];
-            }
+                    defensiveRepair = room.find(FIND_STRUCTURES, {
+                        filter: (s) => s.structureType === STRUCTURE_RAMPART && s.hits < 1000000
+                    })[0] || room.find(FIND_STRUCTURES, {
+                        filter: (s) => s.structureType === STRUCTURE_WALL && s.hits < 1000000
+                    })[0];
+                }
             }
 
-            // 4. Виконуємо дії для всіх веж кімнати
             for (let tower of roomTowers) {
                 if (targetHostile) {
                     tower.attack(targetHostile);
@@ -158,17 +157,24 @@ module.exports.loop = function () {
             }
         }
 
-        // Логіка ЛіНКів
+        // Логіка Лінків
         manageLinks();
 
-        // Автоматичне створення
+        // Автоматичне створення звичайних кріпів
         manageSpawns(counts);
 
-        // Industry
+        // Industry + Power Spawn (з кешем ID і порогом по bucket)
         for (let roomName in Game.rooms) {
             let room = Game.rooms[roomName];
             if (room.controller && room.controller.my) {
                 industry.run(room);
+
+                if (room.controller.level >= 8 && Game.cpu.bucket > 2000) {
+                    const ps = getCachedPowerSpawn(room);
+                    if (ps && ps.store[RESOURCE_POWER] >= 10 && ps.store[RESOURCE_ENERGY] >= 1000) {
+                        ps.processPower();
+                    }
+                }
             }
         }
 
@@ -177,7 +183,7 @@ module.exports.loop = function () {
             marketManager.run();
         }
 
-        // Запуск логіки кріпів
+        // Запуск логіки звичайних кріпів
         for (var name in Game.creeps) {
             var creep = Game.creeps[name];
 
@@ -199,6 +205,23 @@ module.exports.loop = function () {
             if (creep.memory.role == 'sicario') roleSicario.run(creep);
         }
 
+                // === POWER CREEPS (Op1, Op2, ...) ===
+        for (const name in Game.powerCreeps) {
+                const pc = Game.powerCreeps[name];
+                if (!pc.ticksToLive) {
+                    const roomName = pc.memory && pc.memory.homeRoom;
+                    if (!roomName) continue; // не спавнимо, поки не задана кімната
+
+                    const targetRoom = Game.rooms[roomName];
+                    const spawnRes = spawnPowerCreepInRoom(pc, targetRoom);
+
+                    if (spawnRes !== OK && spawnRes !== ERR_TIRED && Game.time % 50 === 0) {
+                        console.log(`[${name}] spawn status: ${spawnRes}`);
+                    }
+                } else {
+                    roleOperator.run(pc);
+                }
+            }
         console.log(`🪣 Bucket: ${Game.cpu.bucket} / 10000 | CPU Used: ${Game.cpu.getUsed().toFixed(2)}`);
     });
     // Game.cpu.generatePixel()

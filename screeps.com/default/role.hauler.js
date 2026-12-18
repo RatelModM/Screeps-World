@@ -1,9 +1,57 @@
+const limits = require('limits');
+
+// Скільки тримати в Power Spawn (поповнюємо, коли стає менше половини)
+const PS_POWER_MAX  = 100;
+const PS_ENERGY_MAX = 5000;
+// Енергію для Power Spawn беремо зі storage лише якщо там її більше за це
+const PS_ENERGY_STORAGE_MIN = 185000;
+
+function getPowerSpawn(room) {
+    if (room.memory.psId) {
+        const ps = Game.getObjectById(room.memory.psId);
+        if (ps && ps.structureType === STRUCTURE_POWER_SPAWN) return ps;
+        delete room.memory.psId;
+    }
+
+    const ps = room.find(FIND_MY_STRUCTURES, {
+        filter: s => s.structureType === STRUCTURE_POWER_SPAWN
+    })[0];
+
+    if (ps) room.memory.psId = ps.id;
+    return ps || null;
+}
+
+// Що віднести в Power Spawn. Повертає { res, amount } або null.
+// Викликається ТІЛЬКИ коли більше немає завдань (найнижчий пріоритет).
+function findPowerSpawnJob(creep) {
+    const ps = getPowerSpawn(creep.room);
+    const st = creep.room.storage;
+    if (!ps || !st) return null;
+
+    const free = creep.store.getFreeCapacity();
+
+    const power = ps.store[RESOURCE_POWER] || 0;
+    if (power < PS_POWER_MAX / 2 && (st.store[RESOURCE_POWER] || 0) > 0) {
+        return { res: RESOURCE_POWER,
+                 amount: Math.min(PS_POWER_MAX - power, st.store[RESOURCE_POWER], free) };
+    }
+
+    const energy = ps.store[RESOURCE_ENERGY] || 0;
+    if (energy < PS_ENERGY_MAX / 2 && (st.store[RESOURCE_ENERGY] || 0) > PS_ENERGY_STORAGE_MIN) {
+        return { res: RESOURCE_ENERGY,
+                 amount: Math.min(PS_ENERGY_MAX - energy, free) };
+    }
+    return null;
+}
+
 var roleHauler = {
     run: function(creep) {
         // 1. ПЕРЕМИКАННЯ СТАНІВ (і скидання кешу цілі при зміні стану)
         if (creep.memory.delivering && creep.store.getUsedCapacity() == 0) {
             creep.memory.delivering = false;
             delete creep.memory.targetId;
+            delete creep.memory.psFeed;
+            delete creep.memory.withdrawAmount;
         }
         if (!creep.memory.delivering && creep.store.getFreeCapacity() == 0) {
             creep.memory.delivering = true;
@@ -27,25 +75,45 @@ var roleHauler = {
                 delete creep.memory.targetId;
             }
 
+            // --- POWER SPAWN: несемо для нього -> їдемо прямо туди ---
+            if (!target && creep.memory.psFeed) {
+                var ps = getPowerSpawn(creep.room);
+                if (ps && ps.store.getFreeCapacity(resourceToTransfer) > 0) {
+                    target = ps;
+                } else {
+                    delete creep.memory.psFeed; // заповнений -> звичайна логіка
+                }
+            }
+
             // ПОШУК НОВОЇ ЦІЛІ (виконується ТІЛЬКИ якщо немає кешованої)
             if (!target) {
                 if (mineralType) {
-                let terminal = creep.room.terminal;
-                let storage = creep.room.storage;
+                    let terminal = creep.room.terminal;
+                    let storage = creep.room.storage;
 
-                // 1. Перевіряємо Термінал (якщо він є і в нього є вільне місце для цього ресурсу)
-                let terminalHasSpace = terminal && terminal.store.getFreeCapacity() > 0;
+                    // 1. Термінал (є місце і рівень нижче target)
+                    let terminalLimit = limits.get(STRUCTURE_TERMINAL, mineralType);
+                    let terminalHasSpace = !!terminal
+                        && terminalLimit.target > 0
+                        && (terminal.store[mineralType] || 0) < terminalLimit.target
+                        && terminal.store.getFreeCapacity(mineralType) > 0;
 
-                // 2. Шукаємо Фабрику (якщо термінал заповнений або відсутній)
-                var factory = creep.room.find(FIND_MY_STRUCTURES, {
-                    filter: (s) => s.structureType == STRUCTURE_FACTORY && s.store.getFreeCapacity(mineralType) > 5000
-                })[0];
+                    // 2. Фабрика (за лімітом target)
+                    var factory = creep.room.find(FIND_MY_STRUCTURES, {
+                        filter: (s) => {
+                            if (s.structureType !== STRUCTURE_FACTORY) return false;
+                            const fLimit = limits.get(STRUCTURE_FACTORY, mineralType);
+                            return fLimit.target > 0
+                                && (s.store[mineralType] || 0) < fLimit.target
+                                && s.store.getFreeCapacity(mineralType) > 0;
+                        }
+                    })[0];
 
-                // Пріоритет: Термінал -> Фабрика -> Storage
-                target = (terminalHasSpace ? terminal : null) || factory || storage;
-            }
+                    // Пріоритет: Термінал -> Фабрика -> Storage
+                    target = (terminalHasSpace ? terminal : null) || factory || storage;
+                }
                 else {
-                    // Б. Енергія -> Спавни / Екстеншени (FIND_MY_STRUCTURES значно швидший!)
+                    // Енергія -> Спавни / Екстеншени
                     target = creep.pos.findClosestByRange(FIND_MY_STRUCTURES, {
                         filter: (s) => (s.structureType == STRUCTURE_SPAWN || s.structureType == STRUCTURE_EXTENSION) &&
                                        s.store.getFreeCapacity(RESOURCE_ENERGY) > 0
@@ -71,12 +139,7 @@ var roleHauler = {
             // ДІЯ
             if (target) {
                 if (creep.transfer(target, resourceToTransfer) == ERR_NOT_IN_RANGE) {
-                    let strokeColor = '#ffffff';
-                    if (target.structureType == STRUCTURE_FACTORY) strokeColor = '#00ffff';
-                    if (target.structureType == STRUCTURE_STORAGE) strokeColor = '#00ff00';
-                    if (target.structureType == STRUCTURE_TOWER) strokeColor = '#ffaa00';
-                   
-                    creep.moveTo(target, {reusePath: 50, visualizePathStyle: {stroke: strokeColor}});
+                    creep.moveTo(target, {reusePath: 50});
                 }
             }
         }
@@ -88,10 +151,13 @@ var roleHauler = {
             var resourceToWithdraw = creep.memory.withdrawRes || RESOURCE_ENERGY;
 
             // Перевіряємо, чи в джерелі ще залишились ресурси
-            if (targetSource && (targetSource.store[resourceToWithdraw] || 0) < 100) {
+            var minLeft = creep.memory.psFeed ? 1 : 100;
+            if (targetSource && (targetSource.store[resourceToWithdraw] || 0) < minLeft) {
                 targetSource = null;
                 delete creep.memory.targetId;
                 delete creep.memory.withdrawRes;
+                delete creep.memory.psFeed;
+                delete creep.memory.withdrawAmount;
             }
 
             // ПОШУК НОВОГО ДЖЕРЕЛА (виконується ТІЛЬКИ якщо немає кешованого)
@@ -121,9 +187,9 @@ var roleHauler = {
 
                 // КРОК 2: База сита -> Контейнери
                 if (!targetSource) {
-                    // А. Контейнери з енергією (> 1000)
+                    // А. Контейнери з енергією (> 700)
                     targetSource = creep.pos.findClosestByRange(FIND_STRUCTURES, {
-                        filter: (s) => s.structureType == STRUCTURE_CONTAINER && s.store[RESOURCE_ENERGY] > 1000
+                        filter: (s) => s.structureType == STRUCTURE_CONTAINER && s.store[RESOURCE_ENERGY] > 700
                     });
                     resourceToWithdraw = RESOURCE_ENERGY;
 
@@ -141,6 +207,17 @@ var roleHauler = {
                     }
                 }
 
+                // КРОК 3 (НАЙНИЖЧИЙ ПРІОРИТЕТ): завдань немає -> годуємо Power Spawn
+                if (!targetSource) {
+                    var job = findPowerSpawnJob(creep);
+                    if (job) {
+                        targetSource = creep.room.storage;
+                        resourceToWithdraw = job.res;
+                        creep.memory.psFeed = true;
+                        creep.memory.withdrawAmount = job.amount;
+                    }
+                }
+
                 if (targetSource) {
                     creep.memory.targetId = targetSource.id;
                     creep.memory.withdrawRes = resourceToWithdraw;
@@ -149,8 +226,25 @@ var roleHauler = {
 
             // ДІЯ
             if (targetSource) {
-                if (creep.withdraw(targetSource, resourceToWithdraw) == ERR_NOT_IN_RANGE) {
-                    creep.moveTo(targetSource, {reusePath: 20, visualizePathStyle: {stroke: '#ffaa00'}});
+                var amount = creep.memory.psFeed ? creep.memory.withdrawAmount : undefined;
+                var wr = amount
+                    ? creep.withdraw(targetSource, resourceToWithdraw, amount)
+                    : creep.withdraw(targetSource, resourceToWithdraw);
+
+                if (wr == ERR_NOT_IN_RANGE) {
+                    creep.moveTo(targetSource, {reusePath: 20});
+                } else if (wr == OK && creep.memory.psFeed) {
+                    // Взяли рівно стільки, скільки треба -> одразу їдемо в Power Spawn
+                    creep.memory.delivering = true;
+                    delete creep.memory.targetId;
+                    delete creep.memory.withdrawRes;
+                    delete creep.memory.withdrawAmount;
+                } else if (wr != OK && creep.memory.psFeed) {
+                    // Не вийшло (наприклад, не вистачило) -> скинути й спробувати заново
+                    delete creep.memory.targetId;
+                    delete creep.memory.withdrawRes;
+                    delete creep.memory.withdrawAmount;
+                    delete creep.memory.psFeed;
                 }
             } else if (creep.store.getUsedCapacity() > 0) {
                 creep.memory.delivering = true;

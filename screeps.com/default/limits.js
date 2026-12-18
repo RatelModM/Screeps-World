@@ -4,27 +4,32 @@ const limits = {
     // =========================================================================
     storage: {
         energy: { target: 100000, max: 200000 },
-        battery: { target: 40000,  max: 60000 },
+        battery: { target: 10000,  max: 11000 },
         U:        { target: 10000,  max: 100000 },
         K:        { target: 10000,  max: 100000 },
         X:        { target: 10000,  max: 200000 },
         H:        { target: 10000,  max: 200000 },
         O:        { target: 10000,  max: 200000 },
+        Z:        { target: 10000,  max: 100000 },
+        L:        { target: 10000,  max: 200000 },
         power:   { target: 50000, max: 55000 },
+        [RESOURCE_OPS]: { target: 5000, max: 20000 },
     },
- //  (Storage)
+ //  (termial)
     // =========================================================================
     terminal: {
         energy:   { target: 35000, max: 50000 },
-        purifier: { target: 9000,  max: 10000},
+        purifier: { target: 5000,  max: 10000},
         battery:  { target: 5000,  max: 10000 },
-        power:    { target: 5000,  max: 10000 },
+        power:    { target: 4000,  max: 5000 },
         X:        { target: 8000,  max: 10000 },
         H:        { target: 5000,  max: 10000 },
         U:        { target: 5000,  max: 10000 },
         O:        { target: 5000,  max: 10000 },
         K:        { target: 5000,  max: 10000 },
-        L:        { target: 5000,  max: 10000 },
+        L:        { target: 5000,  max: 20000 },
+        Z:        { target: 5000,  max: 10000 },
+        [RESOURCE_OPS]: { target: 2000, max: 5000 },
      
     },
     // =========================================================================
@@ -40,7 +45,7 @@ const limits = {
         // ---------------------------------------------------------------------
         H:              { target: 3000,  max: 5000 }, // RESOURCE_HYDROGEN
         O:              { target: 3000,  max: 5000 }, // RESOURCE_OXYGEN
-        U:              { target: 3000,  max: 5000 }, // RESOURCE_UTRIUM
+        U:              { target: 1000,  max: 2000 }, // RESOURCE_UTRIUM
         L:              { target: 0,  max: 0 }, // RESOURCE_LEMERIUM
         K:              { target: 3000,  max: 5000 }, // RESOURCE_KEANIUM
         Z:              { target: 3000,  max: 5000 }, // RESOURCE_ZYNTHIUM
@@ -102,7 +107,10 @@ const limits = {
         essence:        { target: 0,     max: 0 },
         emanation:      { target: 0,     max: 0 }
     },
-
+        powerspawn: {
+            power:  { target: 100,  max: 100 },
+            energy: { target: 5000, max: 5000 },
+},
     // =========================================================================
     // УНІВЕРСАЛЬНА ФУНКЦІЯ ДОСТУПУ
     // =========================================================================
